@@ -1043,137 +1043,97 @@ function ChessEmblemIcon({ className }: { className?: string }) {
 type BoardGameArtwork = "gomoku" | "monopoly" | "xiangqi" | "go";
 
 function CheckersIcon({ className }: { className?: string }) {
-  const project = (column: number, row: number) => ({
-    x: 34 + column * 20 + row * 2.2,
-    y: 33 + row * 12.5,
-  });
-  const polygon = (points: { x: number; y: number }[]) =>
-    points.map(({ x, y }) => `${x},${y}`).join(" ");
-  const pieces = Array.from({ length: 8 * 8 }, (_, index) => {
-    const row = Math.floor(index / 8);
-    const column = index % 8;
-    if ((row + column) % 2 !== 1 || (row > 2 && row < 5)) return null;
-    return {
-      row,
-      column,
-      black: row < 3,
-      center: project(column, row),
-    };
-  }).filter((piece) => piece !== null);
+  const cells = 5;
+  const cellSize = 32;
+  const boardStart = 20;
+  const piecePositions = [
+    [0, 0],
+    [4, 0],
+    [1, 1],
+    [2, 2],
+    [3, 3],
+    [0, 4],
+    [4, 4],
+  ];
 
   return (
     <svg
       className={className}
-      viewBox="0 0 240 180"
+      viewBox="0 0 200 200"
       role="img"
-      aria-label="Хар цагаан 8×8 хөлөг, хоёр талын даамын чулуунууд"
+      aria-label="Хар хүрээтэй 5×5 даамын хөлөг, долоон цагаан дугуй чулуу"
     >
       <defs>
-        <linearGradient id="checkers-frame" x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#414242" />
-          <stop offset=".42" stopColor="#141515" />
-          <stop offset="1" stopColor="#050606" />
+        <linearGradient id="checkers-frame" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#282a2b" />
+          <stop offset=".45" stopColor="#080909" />
+          <stop offset="1" stopColor="#000" />
         </linearGradient>
-        <radialGradient id="checkers-black" cx=".28" cy=".2">
-          <stop stopColor="#686a6b" />
-          <stop offset=".3" stopColor="#242626" />
-          <stop offset="1" stopColor="#050606" />
-        </radialGradient>
-        <radialGradient id="checkers-white" cx=".28" cy=".18">
+        <radialGradient id="checkers-piece" cx=".28" cy=".18">
           <stop stopColor="#fff" />
-          <stop offset=".72" stopColor="#f3f0e9" />
-          <stop offset="1" stopColor="#c8c4bc" />
+          <stop offset=".7" stopColor="#f2f0ec" />
+          <stop offset="1" stopColor="#c6c3bd" />
         </radialGradient>
         <filter id="checkers-shadow" x="-.5" y="-.5" width="2" height="2">
-          <feGaussianBlur stdDeviation="1.5" />
+          <feGaussianBlur stdDeviation="2" />
         </filter>
       </defs>
-      <ellipse cx="124" cy="158" rx="98" ry="9" fill="#23180e" opacity=".26" />
-      <path
-        d="m24 34 162-19 34 108-164 23z"
-        fill="url(#checkers-frame)"
-        stroke="#050606"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <path
-        d="m31 35 153-18 29 99-154 20z"
-        fill="#121414"
-        stroke="#676968"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      {Array.from({ length: 8 * 8 }, (_, index) => {
-        const row = Math.floor(index / 8);
-        const column = index % 8;
-        const corners = [
-          project(column, row),
-          project(column + 1, row),
-          project(column + 1, row + 1),
-          project(column, row + 1),
-        ];
-        const playable = (row + column) % 2 === 1;
+      <ellipse cx="101" cy="190" rx="79" ry="6" fill="#23180e" opacity=".22" />
+      <rect x="7" y="7" width="186" height="186" rx="17" fill="url(#checkers-frame)" />
+      <rect x="10" y="10" width="180" height="180" rx="15" fill="none" stroke="#424444" strokeWidth="1.5" />
+      {Array.from({ length: cells * cells }, (_, index) => {
+        const row = Math.floor(index / cells);
+        const column = index % cells;
+        const x = boardStart + column * cellSize;
+        const y = boardStart + row * cellSize;
+        const ivory = (row + column) % 2 === 1;
         return (
-          <polygon
+          <rect
             key={`square-${row}-${column}`}
-            points={polygon(corners)}
-            fill={playable ? "#111313" : "#f1eee8"}
-            stroke={playable ? "#050606" : "#d1cec7"}
+            x={x}
+            y={y}
+            width={cellSize}
+            height={cellSize}
+            fill={ivory ? "#f0ede7" : "#050606"}
+            stroke={ivory ? "#d7d4ce" : "#080909"}
             strokeWidth=".7"
-            strokeLinejoin="round"
           />
         );
       })}
-      <polygon
-        points={polygon([project(0, 0), project(8, 0), project(8, 8), project(0, 8)])}
-        fill="none"
-        stroke="#030404"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      {pieces.map((piece) => {
-        if (!piece) return null;
-        const { center, black, row, column } = piece;
-        const y = center.y - 2;
+      {piecePositions.map(([column, row]) => {
+        const cx = boardStart + column * cellSize + cellSize / 2;
+        const cy = boardStart + row * cellSize + cellSize / 2;
         return (
           <g key={`piece-${row}-${column}`}>
             <ellipse
-              cx={center.x + 1}
-              cy={y + 6}
-              rx="8"
-              ry="3.5"
+              cx={cx + 1}
+              cy={cy + 5}
+              rx="12"
+              ry="4"
               fill="#000"
-              opacity=".4"
+              opacity=".36"
               filter="url(#checkers-shadow)"
             />
-            <path
-              d={`M${center.x - 7} ${y}v3c0 3 3 5 7 5s7-2 7-5v-3z`}
-              fill={black ? "#101212" : "#c8c5bd"}
-              stroke={black ? "#050606" : "#aaa69e"}
-              strokeWidth=".8"
+            <circle
+              cx={cx}
+              cy={cy}
+              r="12"
+              fill="url(#checkers-piece)"
+              stroke="#bcb9b3"
+              strokeWidth="1"
             />
             <ellipse
-              cx={center.x}
-              cy={y}
-              rx="7.5"
-              ry="4.3"
-              fill={`url(#checkers-${black ? "black" : "white"})`}
-              stroke={black ? "#030404" : "#aaa69e"}
-              strokeWidth=".8"
-            />
-            <ellipse
-              cx={center.x - 2}
-              cy={y - 1.7}
-              rx="2.2"
-              ry=".8"
+              cx={cx - 3}
+              cy={cy - 4}
+              rx="4"
+              ry="2.4"
               fill="#fff"
-              opacity={black ? ".38" : ".8"}
-              transform={`rotate(-20 ${center.x - 2} ${y - 1.7})`}
+              opacity=".8"
+              transform={`rotate(-28 ${cx - 3} ${cy - 4})`}
             />
           </g>
         );
       })}
-      <path d="m39 39 27-3m-14 8 19-2" stroke="#fff" strokeOpacity=".35" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -1696,7 +1656,9 @@ function GameDetail({ game }: { game: Game }) {
                   ? "lesson-puzzle-icon"
                   : game.slug === "shatar"
                     ? "lesson-chess-icon"
-                    : isBoardGameArtwork || isCheckersArtwork
+                    : isCheckersArtwork
+                    ? "lesson-checkers-icon"
+                    : isBoardGameArtwork
                       ? "lesson-board-icon"
                       : undefined
               }
@@ -1798,10 +1760,14 @@ export function GameCatalog() {
         <div className="game-grid">
           {filteredGames.map((game) => (
             <article className="game-card" key={game.title}>
-              <Link className={`game-visual ${game.color}`} href={`/togloom/${game.slug}/`} aria-label={`${game.title} заавар үзэх`}>
+              <Link
+                className={`game-visual ${game.color} ${game.slug === "daam" ? "game-visual-checkers" : ""}`}
+                href={`/togloom/${game.slug}/`}
+                aria-label={`${game.title} заавар үзэх`}
+              >
                 <GameIcon
                   game={game}
-                  className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""} ${game.slug === "pyraminx" ? "game-icon-pyraminx" : ""} ${game.slug === "shatar" ? "game-icon-chess" : ""} ${isBoardGameArtworkSlug(game.slug) || game.slug === "daam" ? "game-icon-board-art" : ""}`}
+                  className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""} ${game.slug === "pyraminx" ? "game-icon-pyraminx" : ""} ${game.slug === "shatar" ? "game-icon-chess" : ""} ${isBoardGameArtworkSlug(game.slug) ? "game-icon-board-art" : ""} ${game.slug === "daam" ? "game-icon-checkers" : ""}`}
                 />
                 <span className="visual-label">{game.category}</span>
                 <span className="card-arrow">↗</span>

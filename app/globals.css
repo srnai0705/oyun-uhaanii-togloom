@@ -376,6 +376,13 @@ body {
   transform: perspective(350px) rotateX(3deg) translateY(-1px);
 }
 
+.game-icon-checkers {
+  width: 158px;
+  height: 158px;
+  filter: drop-shadow(0 12px 8px #3022174d);
+  transform: perspective(500px) rotateX(2deg) translateY(-1px);
+}
+
 .game-icon-cube text { text-shadow: none; }
 
 .game-visual:hover .game-icon {
@@ -402,6 +409,13 @@ body {
   filter: drop-shadow(0 16px 11px #30221755);
   transform: perspective(350px) rotateX(0) rotateY(-5deg) translateY(-7px) scale(1.05);
 }
+
+.game-visual:hover .game-icon-checkers {
+  filter: drop-shadow(0 16px 11px #30221755);
+  transform: perspective(500px) rotateX(0) translateY(-7px) scale(1.04);
+}
+
+.game-visual-checkers .visual-label { display: none; }
 
 .peach .game-icon { color: #8a512b; }
 .lavender .game-icon { color: #465647; }
@@ -659,6 +673,12 @@ body {
   filter: drop-shadow(0 10px 8px #3022174d);
 }
 
+.lesson-checkers-icon {
+  width: 138px;
+  height: 138px;
+  filter: drop-shadow(0 10px 8px #3022174d);
+}
+
 .lesson-hero > .quest-card {
   position: relative;
   z-index: 1;
@@ -718,10 +738,12 @@ body {
   .lesson-puzzle-icon { width: 80px; height: 72px; }
   .lesson-chess-icon { width: 80px; height: 72px; }
   .lesson-board-icon { width: 80px; height: 72px; }
+  .lesson-checkers-icon { width: 80px; height: 80px; }
   .game-icon-cube { width: 132px; height: 124px; }
   .game-icon-pyraminx { width: 124px; height: 120px; }
   .game-icon-chess { width: 116px; height: 98px; }
   .game-icon-board-art { width: 128px; height: 108px; }
+  .game-icon-checkers { width: 112px; height: 112px; }
   .lesson-hero > .quest-card { padding: 12px; }
   .lesson-content { padding: 5px 20px 28px; }
   .game-page .instruction-section { padding: 22px 0; }
