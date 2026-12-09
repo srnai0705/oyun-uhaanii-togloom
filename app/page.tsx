@@ -937,15 +937,31 @@ function LessonDiagram({ visual }: { visual: LessonVisual }) {
   );
 }
 
+function Brand({ href = "/" }: { href?: string }) {
+  return (
+    <Link className="brand" href={href} aria-label="Оюунлаг нүүр хуудас">
+      <svg className="brand-cube" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 44 14.5v19L24 45 4 33.5v-19L24 3Z" fill="#c99d4e" />
+        <path d="M24 3 44 14.5 24 26 4 14.5 24 3Z" fill="#f3d996" />
+        <path d="M4 14.5 24 26v19L4 33.5v-19Z" fill="#d5aa5d" />
+        <path d="M44 14.5 24 26v19l20-11.5v-19Z" fill="#315640" />
+        <path d="m24 3 20 11.5L24 26 4 14.5 24 3Z" fill="none" stroke="#fff4d5" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M4 14.5 24 26v19L4 33.5v-19Zm40 0L24 26v19l20-11.5v-19Z" fill="none" stroke="#fff4d5" strokeWidth="1.4" strokeLinejoin="round" />
+        <text x="15" y="19" textAnchor="middle" fontSize="8" fill="#654b27">♟</text>
+        <text x="34" y="19" textAnchor="middle" fontSize="8" fill="#654b27">⌗</text>
+        <text x="34" y="37" textAnchor="middle" fontSize="9" fill="#fff3d4">●</text>
+      </svg>
+      <span>оюунлаг<span className="brand-dot">.</span></span>
+    </Link>
+  );
+}
+
 function GameDetail({ game }: { game: Game }) {
   return (
     <main className="game-page">
       <header className="game-page-header">
-        <Link className="brand" href="/" aria-label="Нүүр хуудас руу буцах">
-          <span className="brand-mark">о</span>
-          <span>оюунлаг<span className="brand-dot">.</span></span>
-        </Link>
-        <Link className="back-to-games" href="/#togloom">← Бүх тоглоом</Link>
+        <Brand />
+        <Link className="back-to-games" href="/togloom/">← Бүх тоглоом</Link>
       </header>
       <article className={`game-lesson ${game.color}`}>
         <div className="lesson-hero">
@@ -972,14 +988,14 @@ function GameDetail({ game }: { game: Game }) {
             ))}
           </div>
           <p className="modal-note">Зөвлөгөө: Эхний удаа хамтдаа тоглоод, дараагийн удаа хүүхдээрээ заалгаж үзээрэй.</p>
-          <Link className="button button-primary lesson-back-button" href="/#togloom">Өөр тоглоом сонгох <span>→</span></Link>
+          <Link className="button button-primary lesson-back-button" href="/togloom/">Өөр тоглоом сонгох <span>→</span></Link>
         </div>
       </article>
     </main>
   );
 }
 
-export default function Home({ initialGameSlug }: { initialGameSlug?: string }) {
+export function GameCatalog() {
   const [activeCategory, setActiveCategory] = useState("Бүгд");
   const [query, setQuery] = useState("");
 
@@ -997,72 +1013,17 @@ export default function Home({ initialGameSlug }: { initialGameSlug?: string }) 
     });
   }, [activeCategory, query]);
 
-  if (initialGameSlug) {
-    const game = games.find((item) => item.slug === initialGameSlug);
-    return game ? <GameDetail game={game} /> : <main className="game-page"><p>Тоглоом олдсонгүй.</p><Link href="/#togloom">← Бүх тоглоом</Link></main>;
-  }
-
   return (
-    <main>
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="Оюунлаг нүүр хуудас">
-          <span className="brand-mark">о</span>
-          <span>оюунлаг<span className="brand-dot">.</span></span>
-        </a>
-        <nav className="main-nav" aria-label="Үндсэн цэс">
-          <a className="nav-active" href="#togloom">Тоглоомууд</a>
-          <a href="#zuvlumj">Эцэг эхэд</a>
-          <a href="#bidnii-tuhai">Бидний тухай</a>
-        </nav>
-        <a className="header-cta" href="#togloom">Тоглоом сонгох <span>↗</span></a>
+    <main className="catalog-page">
+      <header className="game-page-header catalog-header">
+        <Brand />
+        <Link className="back-to-games" href="/">← Нүүр хуудас</Link>
       </header>
-
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow"><span className="sparkle">✳</span> БОДОЖ ТОГЛОЁ, ХАМТДАА ӨСЬЕ</span>
-          <h1>Жижигхэн тоглоом,<br />том <span>сэтгэхүй.</span></h1>
-          <p className="hero-description">
-            Хүүхдийн анхаарал, логик сэтгэлгээг хөгжүүлэх тоглоомын заавар,
-            санаануудыг нэг дороос.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#togloom">Тоглоом үзэх <span>↓</span></a>
-            <a className="button button-text" href="#zuvlumj">Эцэг эхэд зөвлөмж</a>
-          </div>
-          <div className="hero-note">
-            <div className="avatar-stack" aria-hidden="true"><span>👧🏻</span><span>👦🏻</span><span>🧒🏻</span></div>
-            <span>Гэр бүлээрээ <strong>хамтдаа суралцъя</strong></span>
-          </div>
-        </div>
-        <div className="hero-art" aria-label="Тоглоомоор суралцаж буй хүүхдүүдийн зураглал">
-          <div className="art-orbit orbit-one"></div>
-          <div className="art-orbit orbit-two"></div>
-          <div className="art-sun">✳</div>
-          <div className="art-board" aria-label="Шатрын модон хөлөг, цагаан ба хар дүрсүүд">
-            <span className="piece piece-black">♜</span><span className="piece piece-black">♞</span><span className="piece piece-black">♝</span><span className="piece piece-black">♛</span>
-            <span className="piece piece-black">♟</span><span className="piece piece-black">♟</span><span className="piece piece-black">♟</span><span className="piece piece-black">♟</span>
-            <span className="piece piece-white">♙</span><span className="piece piece-white">♙</span><span className="piece piece-white">♙</span><span className="piece piece-white">♙</span>
-            <span className="piece piece-white">♖</span><span className="piece piece-white">♘</span><span className="piece piece-white">♗</span><span className="piece piece-white">♔</span>
-          </div>
-          <div className="float-card float-card-top"><span>🧩</span><div><strong>Шинэ сорилт</strong><small>Алхам алхмаар суралц</small></div></div>
-          <div className="float-card float-card-bottom"><span>💡</span><div><strong>Сайн бодлоо!</strong><small>Дахин нэг оролдоод үз</small></div></div>
-          <span className="art-star star-one">✦</span>
-          <span className="art-star star-two">✳</span>
-        </div>
-        <div className="hero-wave"></div>
-      </section>
-
-      <section className="stats-strip" aria-label="Сайтын танилцуулга">
-        <div><strong>9</strong><span>Сонирхолтой тоглоом</span></div>
-        <div><strong>6–12</strong><span>Ангийн сурагчдад зориулсан</span></div>
-        <div><strong>∞</strong><span>Хамтдаа сурах боломж</span></div>
-      </section>
-
-      <section className="games-section section-wrap" id="togloom">
+      <section className="games-section section-wrap catalog-section">
         <div className="section-heading">
           <div>
             <span className="eyebrow">СОНИРХЛОО ОЛООРОЙ</span>
-            <h2>Өнөөдөр юу <span>тоглох вэ?</span></h2>
+            <h1>Өнөөдөр юу <span>тоглох вэ?</span></h1>
             <p>Тоглоомоо сонгоод заавар, хөгжүүлэх чадваруудтай нь танилцаарай.</p>
           </div>
           <label className="search-box">
@@ -1100,7 +1061,7 @@ export default function Home({ initialGameSlug }: { initialGameSlug?: string }) 
               </Link>
               <div className="game-info">
                 <div className="game-meta"><span>{game.age}</span><i>·</i><span>{game.time}</span></div>
-                <h3>{game.title}</h3>
+                <h2>{game.title}</h2>
                 <p>{game.description}</p>
                 <div className="skill-row">
                   {game.skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}
@@ -1114,6 +1075,68 @@ export default function Home({ initialGameSlug }: { initialGameSlug?: string }) 
           )}
         </div>
       </section>
+    </main>
+  );
+}
+
+export default function Home({ initialGameSlug }: { initialGameSlug?: string }) {
+  if (initialGameSlug) {
+    const game = games.find((item) => item.slug === initialGameSlug);
+    return game ? <GameDetail game={game} /> : <main className="game-page"><p>Тоглоом олдсонгүй.</p><Link href="/togloom/">← Бүх тоглоом</Link></main>;
+  }
+
+  return (
+    <main>
+      <header className="topbar">
+        <Brand />
+        <nav className="main-nav" aria-label="Үндсэн цэс">
+          <Link className="nav-active" href="/togloom/">Тоглоомууд</Link>
+          <a href="#zuvlumj">Эцэг эхэд</a>
+          <a href="#bidnii-tuhai">Бидний тухай</a>
+        </nav>
+        <Link className="header-cta" href="/togloom/">Тоглоом сонгох <span>↗</span></Link>
+      </header>
+
+      <section className="hero">
+        <div className="hero-copy">
+          <span className="eyebrow"><span className="sparkle">✳</span> БОДОЖ ТОГЛОЁ, ХАМТДАА ӨСЬЕ</span>
+          <h1>Жижигхэн тоглоом,<br />том <span>сэтгэхүй.</span></h1>
+          <p className="hero-description">
+            Хүүхдийн анхаарал, логик сэтгэлгээг хөгжүүлэх тоглоомын заавар,
+            санаануудыг нэг дороос.
+          </p>
+          <div className="hero-actions">
+            <Link className="button button-primary" href="/togloom/">Тоглоом үзэх <span>↓</span></Link>
+            <a className="button button-text" href="#zuvlumj">Эцэг эхэд зөвлөмж</a>
+          </div>
+          <div className="hero-note">
+            <div className="avatar-stack" aria-hidden="true"><span>👧🏻</span><span>👦🏻</span><span>🧒🏻</span></div>
+            <span>Гэр бүлээрээ <strong>хамтдаа суралцъя</strong></span>
+          </div>
+        </div>
+        <div className="hero-art" aria-label="Тоглоомоор суралцаж буй хүүхдүүдийн зураглал">
+          <div className="art-orbit orbit-one"></div>
+          <div className="art-orbit orbit-two"></div>
+          <div className="art-sun">✳</div>
+          <div className="art-board" aria-label="Шатрын модон хөлөг, цагаан ба хар дүрсүүд">
+            <span className="piece piece-black">♜</span><span className="piece piece-black">♞</span><span className="piece piece-black">♝</span><span className="piece piece-black">♛</span>
+            <span className="piece piece-black">♟</span><span className="piece piece-black">♟</span><span className="piece piece-black">♟</span><span className="piece piece-black">♟</span>
+            <span className="piece piece-white">♙</span><span className="piece piece-white">♙</span><span className="piece piece-white">♙</span><span className="piece piece-white">♙</span>
+            <span className="piece piece-white">♖</span><span className="piece piece-white">♘</span><span className="piece piece-white">♗</span><span className="piece piece-white">♔</span>
+          </div>
+          <div className="float-card float-card-top"><span>🧩</span><div><strong>Шинэ сорилт</strong><small>Алхам алхмаар суралц</small></div></div>
+          <div className="float-card float-card-bottom"><span>💡</span><div><strong>Сайн бодлоо!</strong><small>Дахин нэг оролдоод үз</small></div></div>
+          <span className="art-star star-one">✦</span>
+          <span className="art-star star-two">✳</span>
+        </div>
+        <div className="hero-wave"></div>
+      </section>
+
+      <section className="stats-strip" aria-label="Сайтын танилцуулга">
+        <div><strong>9</strong><span>Сонирхолтой тоглоом</span></div>
+        <div><strong>6–12</strong><span>Ангийн сурагчдад зориулсан</span></div>
+        <div><strong>∞</strong><span>Хамтдаа сурах боломж</span></div>
+      </section>
 
       <section className="tips-section" id="zuvlumj">
         <div className="section-wrap tips-wrap">
@@ -1121,7 +1144,7 @@ export default function Home({ initialGameSlug }: { initialGameSlug?: string }) 
             <span className="eyebrow">ТОМЧУУДАД ЗОРИУЛАВ</span>
             <h2>Хөгжилтэй тоглоом,<br /><span>дэмжсэн том хүн.</span></h2>
             <p>Хүүхэдтэйгээ хамт тоглохдоо дараах жижиг зүйлсийг санаарай.</p>
-            <a className="button button-dark" href="#bidnii-tuhai">Бусад зөвлөмж <span>→</span></a>
+            <Link className="button button-dark" href="/togloom/">Бүх тоглоом <span>→</span></Link>
           </div>
           <div className="tip-list">
             {tips.map((tip, index) => (
@@ -1140,11 +1163,11 @@ export default function Home({ initialGameSlug }: { initialGameSlug?: string }) 
         <div className="closing-icon">✳</div>
         <div><span className="eyebrow">ХАМГИЙН ЧУХАЛ НЬ</span><h2>Төгс тоглох биш, <span>хамтдаа байх.</span></h2></div>
         <p>Алдаа бүр шинэ зүйл сурах боломж. Хүүхдийнхээ хурдаар, инээд хөөртэй тоглоорой.</p>
-        <a href="#togloom" aria-label="Тоглоом сонгох">↑</a>
+        <Link href="/togloom/" aria-label="Тоглоом сонгох">↑</Link>
       </section>
 
       <footer className="footer">
-        <a className="brand" href="#"><span className="brand-mark">о</span><span>оюунлаг<span className="brand-dot">.</span></span></a>
+        <Brand />
         <span>Бодож тоглоё, хамтдаа өсъе. © 2026</span>
         <a href="#zuvlumj">Эцэг эхэд зориулсан зөвлөмж</a>
       </footer>

@@ -646,3 +646,63 @@ body {
   .game-page .instruction-section p { font-size: 12px; }
   .game-page .lesson-visual { margin-right: -6px; margin-left: -6px; }
 }
+
+.brand {
+  gap: 10px;
+  letter-spacing: -.8px;
+}
+
+.brand-cube {
+  display: block;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 3px 0 #96734166);
+  transition: transform .25s ease;
+}
+
+.brand:hover .brand-cube { transform: rotate(-7deg) translateY(-2px); }
+
+.catalog-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 10% 12%, #ddc48d42, transparent 26%),
+    radial-gradient(ellipse at 92% 70%, #9db28c30, transparent 34%),
+    radial-gradient(#8b68331c 0.8px, transparent 0.8px),
+    linear-gradient(140deg, #f8f0df, #f0e5cf 58%, #e8eddc);
+  background-size: auto, auto, 19px 19px, auto;
+}
+
+.catalog-header { position: relative; }
+
+.catalog-section {
+  min-height: calc(100vh - 74px);
+  padding-top: 58px;
+  padding-bottom: 90px;
+}
+
+.catalog-section .section-heading h1 {
+  margin: 14px 0 9px;
+  color: #34291f;
+  font: 800 36px/1.2 var(--font-display);
+  letter-spacing: -1.7px;
+}
+
+.catalog-section .section-heading h1 span { color: #9c7131; }
+.catalog-section .game-grid { margin-top: 25px; }
+.catalog-section .game-info h2 {
+  margin: 8px 0 5px;
+  color: #30271f;
+  font: 700 16px var(--font-display);
+  letter-spacing: -.4px;
+}
+
+.catalog-section .game-info > p { min-height: 37px; }
+
+@media (max-width: 600px) {
+  .brand-cube { width: 34px; height: 34px; }
+  .catalog-section { min-height: calc(100vh - 64px); padding-top: 40px; }
+  .catalog-section .section-heading h1 { font-size: 30px; }
+  .catalog-section .game-info h2 { font-size: 14px; }
+  .catalog-section .game-info > p { min-height: 51px; }
+}
