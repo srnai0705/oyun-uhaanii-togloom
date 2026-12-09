@@ -1042,6 +1042,142 @@ function ChessEmblemIcon({ className }: { className?: string }) {
 
 type BoardGameArtwork = "gomoku" | "monopoly" | "xiangqi" | "go";
 
+function CheckersIcon({ className }: { className?: string }) {
+  const project = (column: number, row: number) => ({
+    x: 34 + column * 20 + row * 2.2,
+    y: 33 + row * 12.5,
+  });
+  const polygon = (points: { x: number; y: number }[]) =>
+    points.map(({ x, y }) => `${x},${y}`).join(" ");
+  const pieces = Array.from({ length: 8 * 8 }, (_, index) => {
+    const row = Math.floor(index / 8);
+    const column = index % 8;
+    if ((row + column) % 2 !== 1 || (row > 2 && row < 5)) return null;
+    return {
+      row,
+      column,
+      black: row < 3,
+      center: project(column, row),
+    };
+  }).filter((piece) => piece !== null);
+
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 240 180"
+      role="img"
+      aria-label="Хар цагаан 8×8 хөлөг, хоёр талын даамын чулуунууд"
+    >
+      <defs>
+        <linearGradient id="checkers-frame" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#414242" />
+          <stop offset=".42" stopColor="#141515" />
+          <stop offset="1" stopColor="#050606" />
+        </linearGradient>
+        <radialGradient id="checkers-black" cx=".28" cy=".2">
+          <stop stopColor="#686a6b" />
+          <stop offset=".3" stopColor="#242626" />
+          <stop offset="1" stopColor="#050606" />
+        </radialGradient>
+        <radialGradient id="checkers-white" cx=".28" cy=".18">
+          <stop stopColor="#fff" />
+          <stop offset=".72" stopColor="#f3f0e9" />
+          <stop offset="1" stopColor="#c8c4bc" />
+        </radialGradient>
+        <filter id="checkers-shadow" x="-.5" y="-.5" width="2" height="2">
+          <feGaussianBlur stdDeviation="1.5" />
+        </filter>
+      </defs>
+      <ellipse cx="124" cy="158" rx="98" ry="9" fill="#23180e" opacity=".26" />
+      <path
+        d="m24 34 162-19 34 108-164 23z"
+        fill="url(#checkers-frame)"
+        stroke="#050606"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m31 35 153-18 29 99-154 20z"
+        fill="#121414"
+        stroke="#676968"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      {Array.from({ length: 8 * 8 }, (_, index) => {
+        const row = Math.floor(index / 8);
+        const column = index % 8;
+        const corners = [
+          project(column, row),
+          project(column + 1, row),
+          project(column + 1, row + 1),
+          project(column, row + 1),
+        ];
+        const playable = (row + column) % 2 === 1;
+        return (
+          <polygon
+            key={`square-${row}-${column}`}
+            points={polygon(corners)}
+            fill={playable ? "#111313" : "#f1eee8"}
+            stroke={playable ? "#050606" : "#d1cec7"}
+            strokeWidth=".7"
+            strokeLinejoin="round"
+          />
+        );
+      })}
+      <polygon
+        points={polygon([project(0, 0), project(8, 0), project(8, 8), project(0, 8)])}
+        fill="none"
+        stroke="#030404"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      {pieces.map((piece) => {
+        if (!piece) return null;
+        const { center, black, row, column } = piece;
+        const y = center.y - 2;
+        return (
+          <g key={`piece-${row}-${column}`}>
+            <ellipse
+              cx={center.x + 1}
+              cy={y + 6}
+              rx="8"
+              ry="3.5"
+              fill="#000"
+              opacity=".4"
+              filter="url(#checkers-shadow)"
+            />
+            <path
+              d={`M${center.x - 7} ${y}v3c0 3 3 5 7 5s7-2 7-5v-3z`}
+              fill={black ? "#101212" : "#c8c5bd"}
+              stroke={black ? "#050606" : "#aaa69e"}
+              strokeWidth=".8"
+            />
+            <ellipse
+              cx={center.x}
+              cy={y}
+              rx="7.5"
+              ry="4.3"
+              fill={`url(#checkers-${black ? "black" : "white"})`}
+              stroke={black ? "#030404" : "#aaa69e"}
+              strokeWidth=".8"
+            />
+            <ellipse
+              cx={center.x - 2}
+              cy={y - 1.7}
+              rx="2.2"
+              ry=".8"
+              fill="#fff"
+              opacity={black ? ".38" : ".8"}
+              transform={`rotate(-20 ${center.x - 2} ${y - 1.7})`}
+            />
+          </g>
+        );
+      })}
+      <path d="m39 39 27-3m-14 8 19-2" stroke="#fff" strokeOpacity=".35" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function BoardGameIcon({
   game,
   className,
@@ -1502,6 +1638,9 @@ function GameIcon({ game, className }: { game: Game; className?: string }) {
   if (game.slug === "shatar") {
     return <ChessEmblemIcon className={className} />;
   }
+  if (game.slug === "daam") {
+    return <CheckersIcon className={className} />;
+  }
   if (game.slug === "gomoku" || game.slug === "hyatad-monopol" || game.slug === "shyantsi" || game.slug === "go") {
     const artworkBySlug: Record<string, BoardGameArtwork> = {
       gomoku: "gomoku",
@@ -1530,7 +1669,9 @@ function GameDetail({ game }: { game: Game }) {
     game.slug === "rubikiin-shoo" || game.slug === "4x4-shoo" || game.slug === "pyraminx";
   const isBoardGameArtwork =
     game.slug === "gomoku" || game.slug === "hyatad-monopol" || game.slug === "shyantsi" || game.slug === "go";
-  const isIllustratedIcon = is3dPuzzleIcon || game.slug === "shatar" || isBoardGameArtwork;
+  const isCheckersArtwork = game.slug === "daam";
+  const isIllustratedIcon =
+    is3dPuzzleIcon || game.slug === "shatar" || isBoardGameArtwork || isCheckersArtwork;
 
   return (
     <main className="game-page">
@@ -1555,7 +1696,7 @@ function GameDetail({ game }: { game: Game }) {
                   ? "lesson-puzzle-icon"
                   : game.slug === "shatar"
                     ? "lesson-chess-icon"
-                    : isBoardGameArtwork
+                    : isBoardGameArtwork || isCheckersArtwork
                       ? "lesson-board-icon"
                       : undefined
               }
@@ -1660,7 +1801,7 @@ export function GameCatalog() {
               <Link className={`game-visual ${game.color}`} href={`/togloom/${game.slug}/`} aria-label={`${game.title} заавар үзэх`}>
                 <GameIcon
                   game={game}
-                  className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""} ${game.slug === "pyraminx" ? "game-icon-pyraminx" : ""} ${game.slug === "shatar" ? "game-icon-chess" : ""} ${isBoardGameArtworkSlug(game.slug) ? "game-icon-board-art" : ""}`}
+                  className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""} ${game.slug === "pyraminx" ? "game-icon-pyraminx" : ""} ${game.slug === "shatar" ? "game-icon-chess" : ""} ${isBoardGameArtworkSlug(game.slug) || game.slug === "daam" ? "game-icon-board-art" : ""}`}
                 />
                 <span className="visual-label">{game.category}</span>
                 <span className="card-arrow">↗</span>
