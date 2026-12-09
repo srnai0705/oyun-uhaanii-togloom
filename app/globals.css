@@ -706,3 +706,83 @@ body {
   .catalog-section .game-info h2 { font-size: 14px; }
   .catalog-section .game-info > p { min-height: 51px; }
 }
+
+.advice-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 12% 18%, #d7bf8b3b, transparent 30%),
+    radial-gradient(ellipse at 88% 73%, #8da9812b, transparent 34%),
+    radial-gradient(#8b68331c 0.8px, transparent 0.8px),
+    linear-gradient(140deg, #f8f0df, #f0e5cf 58%, #e8eddc);
+  background-size: auto, auto, 19px 19px, auto;
+}
+
+.advice-content {
+  min-height: calc(100vh - 74px);
+  padding-top: 72px;
+  padding-bottom: 90px;
+}
+
+.advice-intro { max-width: 690px; }
+
+.advice-intro h1 {
+  margin: 15px 0 14px;
+  color: #34291f;
+  font: 800 clamp(36px, 5vw, 52px)/1.12 var(--font-display);
+  letter-spacing: -2px;
+}
+
+.advice-intro h1 span { color: #9c7131; }
+.advice-intro p { max-width: 610px; color: #76695a; font-size: 15px; line-height: 1.8; }
+
+.advice-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 35px;
+}
+
+.advice-card {
+  display: grid;
+  grid-template-columns: 35px 48px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 16px;
+  padding: 21px 24px;
+  border: 1px solid #e1d1b3;
+  border-radius: 15px;
+  background: #fffaf0e8;
+  box-shadow: 0 4px 0 #e4d5ba, 0 12px 24px #44341d0c;
+}
+
+.advice-card .tip-number { font: 700 12px var(--font-display); }
+.advice-card .tip-icon { width: 44px; height: 44px; border-radius: 13px; font-size: 20px; }
+.advice-card h2 { margin: 0 0 5px; color: #34291f; font: 700 16px var(--font-display); }
+.advice-card p { margin: 0; color: #76695a; font-size: 13px; line-height: 1.65; }
+.advice-card .tip-chevron { font-size: 16px; }
+
+.advice-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 25px;
+  padding: 21px 24px;
+  border: 1px solid #d5c69f;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #eaf0df, #fff4d8);
+}
+
+.advice-note > span { color: #a57934; font-size: 26px; }
+.advice-note h2 { margin: 1px 0 6px; color: #315640; font: 700 15px var(--font-display); }
+.advice-note p { max-width: 650px; margin: 0; color: #665a4b; font-size: 12px; line-height: 1.75; }
+.advice-games-link { margin-top: 28px; }
+
+@media (max-width: 600px) {
+  .advice-content { min-height: calc(100vh - 64px); padding-top: 45px; padding-bottom: 60px; }
+  .advice-intro h1 { font-size: 36px; }
+  .advice-intro p { font-size: 13px; }
+  .advice-card { grid-template-columns: 23px 38px minmax(0, 1fr); gap: 10px; padding: 16px 13px; }
+  .advice-card .tip-icon { width: 36px; height: 36px; font-size: 17px; }
+  .advice-card h2 { font-size: 13px; }
+  .advice-card p { font-size: 11px; }
+  .advice-card .tip-chevron { display: none; }
+  .advice-note { padding: 17px; }
+}

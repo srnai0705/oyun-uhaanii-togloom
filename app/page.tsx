@@ -1108,6 +1108,42 @@ export function GameCatalog() {
   );
 }
 
+export function ParentAdvice() {
+  return (
+    <main className="advice-page">
+      <header className="game-page-header catalog-header">
+        <Brand />
+        <Link className="back-to-games" href="/">← Нүүр хуудас</Link>
+      </header>
+      <section className="advice-content section-wrap">
+        <div className="advice-intro">
+          <span className="eyebrow">ЭЦЭГ ЭХ, АСРАН ХАМГААЛАГЧДАД</span>
+          <h1>Хөгжилтэй тоглоом,<br /><span>дэмжсэн том хүн.</span></h1>
+          <p>Хүүхэдтэйгээ хамт тоглохдоо дараах жижиг зүйлсийг санаарай. Хамгийн чухал нь хариуг нь хэлэх биш, хамтдаа бодох орон зай гаргах юм.</p>
+        </div>
+        <div className="advice-list">
+          {tips.map((tip, index) => (
+            <article className="advice-card" key={tip.title}>
+              <span className="tip-number">0{index + 1}</span>
+              <span className="tip-icon">{tip.icon}</span>
+              <div><h2>{tip.title}</h2><p>{tip.text}</p></div>
+              <span className="tip-chevron">✦</span>
+            </article>
+          ))}
+        </div>
+        <aside className="advice-note">
+          <span>✳</span>
+          <div>
+            <h2>Хамтдаа байх нь хамгийн чухал</h2>
+            <p>Ялалт, ялагдлаас илүү хүүхдийнхээ санааг сонсож, оролдлогыг нь урамшуулаарай. Тоглоом бүр шинэ зүйл сурах боломж.</p>
+          </div>
+        </aside>
+        <Link className="button button-primary advice-games-link" href="/togloom/">Тоглоом сонгох <span>→</span></Link>
+      </section>
+    </main>
+  );
+}
+
 export default function Home({ initialGameSlug }: { initialGameSlug?: string }) {
   if (initialGameSlug) {
     const game = games.find((item) => item.slug === initialGameSlug);
@@ -1120,7 +1156,7 @@ export default function Home({ initialGameSlug }: { initialGameSlug?: string }) 
         <Brand />
         <nav className="main-nav" aria-label="Үндсэн цэс">
           <Link className="nav-active" href="/togloom/">Тоглоомууд</Link>
-          <a href="#zuvlumj">Эцэг эхэд</a>
+          <Link href="/zuvlumj/">Эцэг эхэд</Link>
           <a href="#bidnii-tuhai">Бидний тухай</a>
         </nav>
         <Link className="header-cta" href="/togloom/">Тоглоом сонгох <span>↗</span></Link>
@@ -1136,7 +1172,7 @@ export default function Home({ initialGameSlug }: { initialGameSlug?: string }) 
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/togloom/">Тоглоом үзэх <span>↓</span></Link>
-            <a className="button button-text" href="#zuvlumj">Эцэг эхэд зөвлөмж</a>
+            <Link className="button button-text" href="/zuvlumj/">Эцэг эхэд зөвлөмж</Link>
           </div>
           <div className="hero-note">
             <div className="avatar-stack" aria-hidden="true"><span>👧🏻</span><span>👦🏻</span><span>🧒🏻</span></div>
@@ -1167,27 +1203,6 @@ export default function Home({ initialGameSlug }: { initialGameSlug?: string }) 
         <div><strong>∞</strong><span>Хамтдаа сурах боломж</span></div>
       </section>
 
-      <section className="tips-section" id="zuvlumj">
-        <div className="section-wrap tips-wrap">
-          <div className="tips-heading">
-            <span className="eyebrow">ТОМЧУУДАД ЗОРИУЛАВ</span>
-            <h2>Хөгжилтэй тоглоом,<br /><span>дэмжсэн том хүн.</span></h2>
-            <p>Хүүхэдтэйгээ хамт тоглохдоо дараах жижиг зүйлсийг санаарай.</p>
-            <Link className="button button-dark" href="/togloom/">Бүх тоглоом <span>→</span></Link>
-          </div>
-          <div className="tip-list">
-            {tips.map((tip, index) => (
-              <article className="tip-item" key={tip.title}>
-                <span className="tip-number">0{index + 1}</span>
-                <span className="tip-icon">{tip.icon}</span>
-                <div><h3>{tip.title}</h3><p>{tip.text}</p></div>
-                <span className="tip-chevron">↗</span>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="closing section-wrap" id="bidnii-tuhai">
         <div className="closing-icon">✳</div>
         <div><span className="eyebrow">ХАМГИЙН ЧУХАЛ НЬ</span><h2>Төгс тоглох биш, <span>хамтдаа байх.</span></h2></div>
@@ -1198,7 +1213,7 @@ export default function Home({ initialGameSlug }: { initialGameSlug?: string }) 
       <footer className="footer">
         <Brand />
         <span>Бодож тоглоё, хамтдаа өсъе. © 2026</span>
-        <a href="#zuvlumj">Эцэг эхэд зориулсан зөвлөмж</a>
+        <Link href="/zuvlumj/">Эцэг эхэд зориулсан зөвлөмж</Link>
       </footer>
 
     </main>
