@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 type Game = {
+  slug: string;
   title: string;
   category: string;
   icon: string;
@@ -46,6 +48,7 @@ const whitePieceOrder = ["♖", "♘", "♗", "♕", "♔", "♗", "♘", "♖"]
 
 const games: Game[] = [
   {
+    slug: "shatar",
     title: "Шатар",
     category: "Хөлөгт тоглоом",
     icon: "♟",
@@ -108,6 +111,7 @@ const games: Game[] = [
     ],
   },
   {
+    slug: "daam",
     title: "Даам",
     category: "Хөлөгт тоглоом",
     icon: "◉",
@@ -145,6 +149,7 @@ const games: Game[] = [
     ],
   },
   {
+    slug: "rubikiin-shoo",
     title: "Рубикийн шоо",
     category: "Таавар",
     icon: "▦",
@@ -254,6 +259,7 @@ const games: Game[] = [
     ],
   },
   {
+    slug: "4x4-shoo",
     title: "4×4×4 шоо",
     category: "Таавар",
     icon: "▦",
@@ -316,6 +322,7 @@ const games: Game[] = [
     ],
   },
   {
+    slug: "pyraminx",
     title: "Гурвалжин шоо (Пираминкс)",
     category: "Таавар",
     icon: "🔺",
@@ -376,6 +383,7 @@ const games: Game[] = [
     ],
   },
   {
+    slug: "hyatad-monopol",
     title: "Хятадын Монополь",
     category: "Эдийн засаг",
     icon: "🏠",
@@ -422,6 +430,7 @@ const games: Game[] = [
     ],
   },
   {
+    slug: "shyantsi",
     title: "Хятадын шатар (Шянци)",
     category: "Хөлөгт тоглоом",
     icon: "帥",
@@ -470,6 +479,7 @@ const games: Game[] = [
     ],
   },
   {
+    slug: "gomoku",
     title: "Гомоку (Таван чулуу)",
     category: "Стратеги",
     icon: "◎",
@@ -508,6 +518,7 @@ const games: Game[] = [
     ],
   },
   {
+    slug: "go",
     title: "Го (Вэйчи)",
     category: "Стратеги",
     icon: "碁",
@@ -926,10 +937,51 @@ function LessonDiagram({ visual }: { visual: LessonVisual }) {
   );
 }
 
-export default function Home() {
+function GameDetail({ game }: { game: Game }) {
+  return (
+    <main className="game-page">
+      <header className="game-page-header">
+        <Link className="brand" href="/" aria-label="Нүүр хуудас руу буцах">
+          <span className="brand-mark">о</span>
+          <span>оюунлаг<span className="brand-dot">.</span></span>
+        </Link>
+        <Link className="back-to-games" href="/#togloom">← Бүх тоглоом</Link>
+      </header>
+      <article className={`game-lesson ${game.color}`}>
+        <div className="lesson-hero">
+          <div className="lesson-hero-copy">
+            <span className="lesson-level">🧠 Эхлэгчийн гарын авлага · 6–12-р анги</span>
+            <span className="eyebrow">{game.category} · {game.age} · {game.time}</span>
+            <h1>{game.title}</h1>
+            <p className="modal-description">{game.description}</p>
+            <div className="modal-skills">{game.skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
+          </div>
+          <div className={`lesson-game-icon ${game.color}`} aria-hidden="true">{game.icon}</div>
+          <aside className="quest-card"><span>⚡ ТАРХИНЫ СОРИЛ</span><p>{game.challenge}</p></aside>
+        </div>
+        <div className="lesson-content">
+          <p className="modal-instructions-intro">Зураг, тайлбарыг хамт хараарай. Алхам бүрийг туршиж үзсэний дараа дараагийн хэсэг рүү шилжээрэй.</p>
+          <div className="instruction-list">
+            {game.instructions.map((instruction, index) => (
+              <article className="instruction-section" key={instruction.title}>
+                <h2><span>{String(index + 1).padStart(2, "0")}</span>{instruction.title}</h2>
+                {instruction.visual && <LessonDiagram visual={instruction.visual} />}
+                {instruction.details.map((detail) => <p key={detail}>{detail}</p>)}
+                {instruction.formula && <pre className="algorithm"><code>{instruction.formula}</code></pre>}
+              </article>
+            ))}
+          </div>
+          <p className="modal-note">Зөвлөгөө: Эхний удаа хамтдаа тоглоод, дараагийн удаа хүүхдээрээ заалгаж үзээрэй.</p>
+          <Link className="button button-primary lesson-back-button" href="/#togloom">Өөр тоглоом сонгох <span>→</span></Link>
+        </div>
+      </article>
+    </main>
+  );
+}
+
+export default function Home({ initialGameSlug }: { initialGameSlug?: string }) {
   const [activeCategory, setActiveCategory] = useState("Бүгд");
   const [query, setQuery] = useState("");
-  const [selectedGame, setSelectedGame] = useState<Game | null>(null);
 
   const filteredGames = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("mn");
@@ -944,6 +996,11 @@ export default function Home() {
       return matchesCategory && matchesQuery;
     });
   }, [activeCategory, query]);
+
+  if (initialGameSlug) {
+    const game = games.find((item) => item.slug === initialGameSlug);
+    return game ? <GameDetail game={game} /> : <main className="game-page"><p>Тоглоом олдсонгүй.</p><Link href="/#togloom">← Бүх тоглоом</Link></main>;
+  }
 
   return (
     <main>
@@ -1036,11 +1093,11 @@ export default function Home() {
         <div className="game-grid">
           {filteredGames.map((game) => (
             <article className="game-card" key={game.title}>
-              <button className={`game-visual ${game.color}`} onClick={() => setSelectedGame(game)} aria-label={`${game.title} заавар үзэх`} type="button">
+              <Link className={`game-visual ${game.color}`} href={`/togloom/${game.slug}/`} aria-label={`${game.title} заавар үзэх`}>
                 <span className="game-icon">{game.icon}</span>
                 <span className="visual-label">{game.category}</span>
                 <span className="card-arrow">↗</span>
-              </button>
+              </Link>
               <div className="game-info">
                 <div className="game-meta"><span>{game.age}</span><i>·</i><span>{game.time}</span></div>
                 <h3>{game.title}</h3>
@@ -1048,7 +1105,7 @@ export default function Home() {
                 <div className="skill-row">
                   {game.skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}
                 </div>
-                <button className="learn-link" onClick={() => setSelectedGame(game)} type="button">Заавар үзэх <span>→</span></button>
+                <Link className="learn-link" href={`/togloom/${game.slug}/`}>Заавар үзэх <span>→</span></Link>
               </div>
             </article>
           ))}
@@ -1092,34 +1149,6 @@ export default function Home() {
         <a href="#zuvlumj">Эцэг эхэд зориулсан зөвлөмж</a>
       </footer>
 
-      {selectedGame && (
-        <div className="modal-backdrop" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setSelectedGame(null);
-        }}>
-          <section className="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button className="modal-close" onClick={() => setSelectedGame(null)} type="button" aria-label="Хаах">×</button>
-            <span className="lesson-level">🧠 Эхлэгчийн гарын авлага · 6–12-р анги</span>
-            <span className={`modal-icon ${selectedGame.color}`}>{selectedGame.icon}</span>
-            <span className="eyebrow">{selectedGame.category} · {selectedGame.age} · {selectedGame.time}</span>
-            <h2 id="modal-title">{selectedGame.title}</h2>
-            <p className="modal-description">{selectedGame.description}</p>
-            <div className="modal-skills">{selectedGame.skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
-            <aside className="quest-card"><span>⚡ ТАРХИНЫ СОРИЛ</span><p>{selectedGame.challenge}</p></aside>
-            <p className="modal-instructions-intro">Зураг, тайлбарыг хамт хараарай. Алхам бүрийг туршиж үзсэний дараа дараагийн хэсэг рүү шилжээрэй.</p>
-            <div className="instruction-list">
-              {selectedGame.instructions.map((instruction, index) => (
-                <article className="instruction-section" key={instruction.title}>
-                  <h3><span>{String(index + 1).padStart(2, "0")}</span>{instruction.title}</h3>
-                  {instruction.visual && <LessonDiagram visual={instruction.visual} />}
-                  {instruction.details.map((detail) => <p key={detail}>{detail}</p>)}
-                  {instruction.formula && <pre className="algorithm"><code>{instruction.formula}</code></pre>}
-                </article>
-              ))}
-            </div>
-            <p className="modal-note">Зөвлөгөө: Эхний удаа хамтдаа тоглоод, дараагийн удаа хүүхдээрээ заалгаж үзээрэй.</p>
-          </section>
-        </div>
-      )}
     </main>
   );
 }

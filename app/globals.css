@@ -440,3 +440,209 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .game-card:hover, .game-visual:hover .game-icon, .hero-art:hover .art-board { transform: none; }
 }
+
+body {
+  background-color: #f7efdf;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, #d7bf8b25, transparent 30%),
+    radial-gradient(ellipse at 88% 63%, #8da9811c, transparent 34%),
+    radial-gradient(#8b68331c 0.8px, transparent 0.8px);
+  background-size: auto, auto, 19px 19px;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 22%, #f6cf7c75, transparent 28%),
+    radial-gradient(ellipse at 20% 90%, #a9bd8f88, transparent 38%),
+    repeating-linear-gradient(135deg, #f8efdc10 0 12px, #b7986010 12px 13px),
+    linear-gradient(115deg, #eee1c5, #e1e8d2 70%, #e8d5ad);
+}
+
+.stats-strip {
+  background:
+    radial-gradient(#a37a3c18 0.8px, transparent 0.8px),
+    linear-gradient(90deg, #fbf3e3, #f2e7cf, #fbf3e3);
+  background-size: 17px 17px, auto;
+}
+
+.tips-section {
+  background:
+    radial-gradient(ellipse at 90% 15%, #efd39477, transparent 28%),
+    radial-gradient(ellipse at 10% 85%, #99b18a66, transparent 38%),
+    repeating-linear-gradient(45deg, #fff8e70a 0 10px, #7257350b 10px 11px),
+    linear-gradient(130deg, #e7dec9, #dce5d2);
+}
+
+.game-page {
+  min-height: 100vh;
+  padding-bottom: 70px;
+  background:
+    radial-gradient(ellipse at 8% 12%, #d9c18b3b, transparent 27%),
+    radial-gradient(ellipse at 93% 48%, #9db28c2d, transparent 30%),
+    radial-gradient(#8b68331a 0.8px, transparent 0.8px),
+    linear-gradient(145deg, #f7efdf, #f1e6d0 55%, #e9eddc);
+  background-size: auto, auto, 19px 19px, auto;
+}
+
+.game-page-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(calc((100vw - 1060px) / 2), 6%);
+  border-bottom: 1px solid #d8c8a9;
+  background: #fbf5e9eF;
+  backdrop-filter: blur(14px);
+}
+
+.back-to-games {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #d4c09a;
+  border-radius: 999px;
+  background: #fff9ec;
+  box-shadow: 0 3px 0 #e1d1b3;
+  color: #35523d;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform .2s, background .2s;
+}
+
+.back-to-games:hover { transform: translateY(-2px); background: #f5e6c6; }
+
+.game-lesson {
+  width: min(100% - 40px, 940px);
+  overflow: hidden;
+  margin: 44px auto 0;
+  border: 1px solid #ddcba8;
+  border-radius: 24px;
+  background: #fffaf0;
+  box-shadow: 0 8px 0 #d9c8a8, 0 24px 60px #493b281f;
+}
+
+.lesson-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  align-items: center;
+  gap: 28px;
+  min-height: 255px;
+  padding: 38px 48px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 84% 32%, #fff8df88 0 2px, transparent 3px),
+    radial-gradient(circle at 77% 71%, #fff8df77 0 3px, transparent 4px),
+    repeating-linear-gradient(135deg, #fff8e70a 0 11px, #7458320b 11px 12px),
+    linear-gradient(120deg, #e7d5ad, #dce5d2 75%, #e8cc8f);
+  background-size: 32px 32px, 45px 45px, auto, auto;
+}
+
+.lesson-hero::after {
+  position: absolute;
+  right: -70px;
+  bottom: -155px;
+  width: 360px;
+  height: 260px;
+  border: 1px solid #fff9e866;
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px #fff9e822, 0 0 0 50px #fff9e822;
+  content: "";
+  pointer-events: none;
+}
+
+.lesson-hero-copy { position: relative; z-index: 1; }
+.lesson-hero .lesson-level { margin-bottom: 17px; }
+.lesson-hero .eyebrow { display: block; margin-bottom: 6px; }
+.lesson-hero h1 {
+  margin: 8px 0;
+  color: #30271f;
+  font: 800 clamp(32px, 5vw, 48px)/1.12 var(--font-display);
+  letter-spacing: -1.7px;
+}
+
+.lesson-hero .modal-description { max-width: 560px; }
+
+.lesson-game-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 138px;
+  height: 138px;
+  place-items: center;
+  border: 1px solid #fff8e8;
+  border-radius: 35% 45% 36% 44%;
+  background: linear-gradient(145deg, #fff6dc, #d4b674);
+  box-shadow: 0 9px 0 #987640, 0 17px 27px #4b371f30, inset 0 2px 3px #fff;
+  color: #31513d;
+  font: 82px/1 var(--font-display);
+  text-shadow: 0 2px 0 #fff, 0 5px 0 #977647, 0 9px 5px #34231566;
+  transform: rotate(5deg);
+}
+
+.lesson-hero > .quest-card {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  margin: 0;
+  border-color: #d7c49f;
+  background: #fff9e6d9;
+  box-shadow: 0 4px 0 #d8c7a6;
+}
+
+.lesson-content { padding: 8px 48px 45px; }
+
+.game-page .instruction-list { gap: 0; margin-top: 20px; }
+
+.game-page .instruction-section {
+  padding: 28px 0 30px;
+  border-bottom: 1px solid #e6d8bd;
+}
+
+.game-page .instruction-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 15px;
+  color: #34291f;
+  font: 700 21px/1.35 var(--font-display);
+}
+
+.game-page .instruction-section h2 span {
+  color: #a57934;
+  font-size: 12px;
+}
+
+.game-page .instruction-section p {
+  max-width: 790px;
+  margin: 10px 0 0;
+  color: #5f5547;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.game-page .lesson-visual { max-width: 700px; margin: 18px auto 20px; }
+.game-page .lesson-visual svg { box-shadow: 0 5px 0 #d9c8a8, 0 10px 24px #44341d12; }
+.game-page .modal-instructions-intro { margin-top: 22px; background: #f1ead9; }
+.game-page .modal-note { margin-top: 25px; }
+.lesson-back-button { margin-top: 20px; }
+
+@media (max-width: 600px) {
+  .game-page-header { height: 64px; padding: 0 5%; }
+  .back-to-games { padding: 9px 12px; font-size: 10px; }
+  .game-lesson { width: min(100% - 20px, 940px); margin-top: 18px; border-radius: 17px; }
+  .lesson-hero { grid-template-columns: minmax(0, 1fr) 78px; gap: 12px; min-height: 0; padding: 25px 20px 20px; }
+  .lesson-hero .lesson-level { font-size: 8px; }
+  .lesson-hero h1 { font-size: 30px; }
+  .lesson-game-icon { width: 74px; height: 74px; border-radius: 25px; font-size: 43px; }
+  .lesson-hero > .quest-card { padding: 12px; }
+  .lesson-content { padding: 5px 20px 28px; }
+  .game-page .instruction-section { padding: 22px 0; }
+  .game-page .instruction-section h2 { font-size: 17px; }
+  .game-page .instruction-section p { font-size: 12px; }
+  .game-page .lesson-visual { margin-right: -6px; margin-left: -6px; }
+}
