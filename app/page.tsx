@@ -981,11 +981,11 @@ export default function Home() {
           <div className="art-orbit orbit-one"></div>
           <div className="art-orbit orbit-two"></div>
           <div className="art-sun">✳</div>
-          <div className="art-board">
-            <span>♜</span><span>♞</span><span>♝</span><span>♛</span>
-            <span>♟</span><span>♟</span><span>♟</span><span>♟</span>
-            <span>♟</span><span>♟</span><span>♟</span><span>♟</span>
-            <span>♜</span><span>♞</span><span>♝</span><span>♚</span>
+          <div className="art-board" aria-label="Шатрын модон хөлөг, цагаан ба хар дүрсүүд">
+            <span className="piece piece-black">♜</span><span className="piece piece-black">♞</span><span className="piece piece-black">♝</span><span className="piece piece-black">♛</span>
+            <span className="piece piece-black">♟</span><span className="piece piece-black">♟</span><span className="piece piece-black">♟</span><span className="piece piece-black">♟</span>
+            <span className="piece piece-white">♙</span><span className="piece piece-white">♙</span><span className="piece piece-white">♙</span><span className="piece piece-white">♙</span>
+            <span className="piece piece-white">♖</span><span className="piece piece-white">♘</span><span className="piece piece-white">♗</span><span className="piece piece-white">♔</span>
           </div>
           <div className="float-card float-card-top"><span>🧩</span><div><strong>Шинэ сорилт</strong><small>Алхам алхмаар суралц</small></div></div>
           <div className="float-card float-card-bottom"><span>💡</span><div><strong>Сайн бодлоо!</strong><small>Дахин нэг оролдоод үз</small></div></div>
