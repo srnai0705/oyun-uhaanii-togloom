@@ -970,6 +970,149 @@ function Brand({ href = "/" }: { href?: string }) {
   );
 }
 
+function RubiksCubeIcon({
+  divisions = 3,
+  className,
+}: {
+  divisions?: 3 | 4;
+  className?: string;
+}) {
+  const project = (x: number, y: number, z: number) => ({
+    x: 24 + (x * 96) / divisions + (z * 66) / divisions,
+    y: 48 + (x * 24) / divisions - (z * 24) / divisions + (y * 99) / divisions,
+  });
+  const polygon = (points: { x: number; y: number }[]) =>
+    points.map(({ x, y }) => `${x},${y}`).join(" ");
+  const frontColors = [
+    ["#2475c9", "#138d45", "#2676c5", "#e43c38"],
+    ["#c9222b", "#147d39", "#df362f", "#e94436"],
+    ["#e8a43a", "#e47b19", "#df392f", "#e04a34"],
+    ["#e03d36", "#e5811c", "#e13d36", "#cf2c32"],
+  ];
+  const rightColors = [
+    ["#f3efe3", "#e43a35", "#f2eee3", "#df3933"],
+    ["#f5f0e5", "#f0eee3", "#e44038", "#efeee6"],
+    ["#ec3a35", "#f5f1e7", "#ed4038", "#e33b36"],
+    ["#e7483d", "#e94238", "#ed4239", "#df3834"],
+  ];
+  const topColors = [
+    ["#2e6cad", "#e98222", "#f4f0e6", "#f1ece0"],
+    ["#3474b5", "#ee8622", "#e88420", "#f1ede2"],
+    ["#398247", "#e88920", "#f3eee1", "#e5801c"],
+    ["#2b73b9", "#ef8720", "#f2eee4", "#e84237"],
+  ];
+  const cellInset = 1.15;
+  const inset = (points: { x: number; y: number }[]) => {
+    const center = points.reduce(
+      (sum, point) => ({ x: sum.x + point.x / 4, y: sum.y + point.y / 4 }),
+      { x: 0, y: 0 },
+    );
+    return points.map((point) => {
+      const dx = center.x - point.x;
+      const dy = center.y - point.y;
+      const length = Math.hypot(dx, dy) || 1;
+      return {
+        x: point.x + (dx / length) * cellInset,
+        y: point.y + (dy / length) * cellInset,
+      };
+    });
+  };
+  const cellIndices = Array.from({ length: divisions }, (_, index) => index);
+
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 200 180"
+      role="img"
+      aria-label={`${divisions}×${divisions} өнгөт Рубикийн шоо`}
+    >
+      <ellipse cx="104" cy="158" rx="75" ry="12" fill="#382616" opacity=".22" />
+      <g stroke="#111316" strokeLinejoin="round" strokeWidth="5">
+        <polygon points={polygon([project(0, 0, 0), project(divisions, 0, 0), project(divisions, 0, divisions), project(0, 0, divisions)])} fill="#17191c" />
+        <polygon points={polygon([project(0, 0, 0), project(divisions, 0, 0), project(divisions, divisions, 0), project(0, divisions, 0)])} fill="#17191c" />
+        <polygon points={polygon([project(divisions, 0, 0), project(divisions, 0, divisions), project(divisions, divisions, divisions), project(divisions, divisions, 0)])} fill="#17191c" />
+      </g>
+      {cellIndices.flatMap((row) =>
+        cellIndices.map((column) => {
+          const points = inset([
+            project(column, 0, row),
+            project(column + 1, 0, row),
+            project(column + 1, 0, row + 1),
+            project(column, 0, row + 1),
+          ]);
+          return (
+            <polygon
+              key={`top-${row}-${column}`}
+              points={polygon(points)}
+              fill={topColors[row][column]}
+              stroke="#17191c"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+          );
+        }),
+      )}
+      {cellIndices.flatMap((row) =>
+        cellIndices.map((column) => {
+          const points = inset([
+            project(column, row, 0),
+            project(column + 1, row, 0),
+            project(column + 1, row + 1, 0),
+            project(column, row + 1, 0),
+          ]);
+          return (
+            <polygon
+              key={`front-${row}-${column}`}
+              points={polygon(points)}
+              fill={frontColors[row][column]}
+              stroke="#17191c"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+          );
+        }),
+      )}
+      {cellIndices.flatMap((row) =>
+        cellIndices.map((column) => {
+          const points = inset([
+            project(divisions, row, column),
+            project(divisions, row, column + 1),
+            project(divisions, row + 1, column + 1),
+            project(divisions, row + 1, column),
+          ]);
+          return (
+            <polygon
+              key={`right-${row}-${column}`}
+              points={polygon(points)}
+              fill={rightColors[row][column]}
+              stroke="#17191c"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+          );
+        }),
+      )}
+      <g fill="none" stroke="#090a0b" strokeLinejoin="round" strokeWidth="3">
+        <polygon points={polygon([project(0, 0, 0), project(divisions, 0, 0), project(divisions, 0, divisions), project(0, 0, divisions)])} />
+        <polygon points={polygon([project(0, 0, 0), project(divisions, 0, 0), project(divisions, divisions, 0), project(0, divisions, 0)])} />
+        <polygon points={polygon([project(divisions, 0, 0), project(divisions, 0, divisions), project(divisions, divisions, divisions), project(divisions, divisions, 0)])} />
+      </g>
+    </svg>
+  );
+}
+
+function GameIcon({ game, className }: { game: Game; className?: string }) {
+  if (game.slug === "rubikiin-shoo" || game.slug === "4x4-shoo") {
+    return (
+      <RubiksCubeIcon
+        className={className}
+        divisions={game.slug === "4x4-shoo" ? 4 : 3}
+      />
+    );
+  }
+  return <span className={className}>{game.icon}</span>;
+}
+
 function GameDetail({ game }: { game: Game }) {
   return (
     <main className="game-page">
@@ -986,7 +1129,9 @@ function GameDetail({ game }: { game: Game }) {
             <p className="modal-description">{game.description}</p>
             <div className="modal-skills">{game.skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
           </div>
-          <div className={`lesson-game-icon ${game.color}`} aria-hidden="true">{game.icon}</div>
+          <div className={`lesson-game-icon ${game.color} ${game.slug.includes("shoo") ? "lesson-game-icon-cube" : ""}`} aria-hidden="true">
+            <GameIcon game={game} className={game.slug.includes("shoo") ? "lesson-cube-icon" : undefined} />
+          </div>
           <aside className="quest-card"><span>⚡ ТАРХИНЫ СОРИЛ</span><p>{game.challenge}</p></aside>
         </div>
         <div className="lesson-content">
@@ -1084,7 +1229,7 @@ export function GameCatalog() {
           {filteredGames.map((game) => (
             <article className="game-card" key={game.title}>
               <Link className={`game-visual ${game.color}`} href={`/togloom/${game.slug}/`} aria-label={`${game.title} заавар үзэх`}>
-                <span className="game-icon">{game.icon}</span>
+                <GameIcon game={game} className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""}`} />
                 <span className="visual-label">{game.category}</span>
                 <span className="card-arrow">↗</span>
               </Link>
