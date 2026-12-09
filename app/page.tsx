@@ -974,27 +974,19 @@ function PyraminxIcon({ className }: { className?: string }) {
   const faces = [
     {
       vertices: [
-        { x: 100, y: 12 },
-        { x: 16, y: 154 },
-        { x: 100, y: 104 },
+        { x: 101, y: 10 },
+        { x: 14, y: 147 },
+        { x: 137, y: 164 },
       ],
-      colors: ["#f3d54e", "#428cc7", "#f0a52e", "#df493b", "#f0a52e", "#428cc7", "#df493b", "#f3d54e", "#428cc7"],
+      fill: "url(#pyraminx-blue)",
     },
     {
       vertices: [
-        { x: 100, y: 12 },
-        { x: 100, y: 104 },
-        { x: 184, y: 154 },
+        { x: 101, y: 10 },
+        { x: 137, y: 164 },
+        { x: 190, y: 139 },
       ],
-      colors: ["#5eac5c", "#e3473d", "#5eac5c", "#f0a52e", "#e3473d", "#f3d54e", "#5eac5c", "#f0a52e", "#e3473d"],
-    },
-    {
-      vertices: [
-        { x: 16, y: 154 },
-        { x: 184, y: 154 },
-        { x: 100, y: 104 },
-      ],
-      colors: ["#428cc7", "#f3d54e", "#5eac5c", "#e3473d", "#428cc7", "#f0a52e", "#f3d54e", "#5eac5c", "#e3473d"],
+      fill: "url(#pyraminx-red)",
     },
   ];
   const pointAt = (
@@ -1031,19 +1023,29 @@ function PyraminxIcon({ className }: { className?: string }) {
       role="img"
       aria-label="Өнгөлөг 3D Пираминкс гурвалжин шоо"
     >
-      <ellipse cx="100" cy="162" rx="76" ry="10" fill="#382616" opacity=".22" />
+      <defs>
+        <linearGradient id="pyraminx-blue" x1="25" y1="30" x2="105" y2="158" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#1476ff" />
+          <stop offset="1" stopColor="#0044d4" />
+        </linearGradient>
+        <linearGradient id="pyraminx-red" x1="132" y1="30" x2="175" y2="143" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#ff4038" />
+          <stop offset="1" stopColor="#df0808" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="103" cy="166" rx="88" ry="9" fill="#382616" opacity=".25" />
       {faces.map(({ vertices }, index) => (
         <polygon
           key={`body-${index}`}
           points={polygon(vertices)}
-          fill="#17191c"
-          stroke="#090a0b"
-          strokeWidth="4"
+          fill="#101418"
+          stroke="#080b0e"
+          strokeWidth="5"
           strokeLinejoin="round"
         />
       ))}
-      {faces.map(({ vertices, colors }, faceIndex) => {
-        const triangles: { points: { x: number; y: number }[]; color: string }[] = [];
+      {faces.map(({ vertices, fill }, faceIndex) => {
+        const triangles: { points: { x: number; y: number }[] }[] = [];
 
         for (let row = 0; row < 3; row += 1) {
           for (let column = 0; row + column < 3; column += 1) {
@@ -1053,7 +1055,6 @@ function PyraminxIcon({ className }: { className?: string }) {
                 pointAt(vertices, row + 1, column),
                 pointAt(vertices, row, column + 1),
               ]),
-              color: colors[triangles.length],
             });
             if (row + column < 2) {
               triangles.push({
@@ -1062,36 +1063,48 @@ function PyraminxIcon({ className }: { className?: string }) {
                   pointAt(vertices, row + 1, column + 1),
                   pointAt(vertices, row, column + 1),
                 ]),
-                color: colors[triangles.length],
               });
             }
           }
         }
 
-        return triangles.map(({ points, color }, triangleIndex) => (
-          <polygon
-            key={`sticker-${faceIndex}-${triangleIndex}`}
-            points={polygon(points)}
-            fill={color}
-            stroke="#17191c"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-        ));
+        return (
+          <g key={`face-${faceIndex}`}>
+            {triangles.map(({ points }, triangleIndex) => (
+              <g key={`sticker-${triangleIndex}`}>
+                <polygon
+                  points={polygon(points)}
+                  fill={fill}
+                  stroke="#080c12"
+                  strokeWidth="2.5"
+                  strokeLinejoin="round"
+                />
+                <polygon
+                  points={polygon(points)}
+                  fill="none"
+                  stroke="#c5d5e8"
+                  strokeOpacity=".2"
+                  strokeWidth=".7"
+                  strokeLinejoin="round"
+                />
+              </g>
+            ))}
+          </g>
+        );
       })}
       <path
-        d="M100 12 16 154h168L100 12Zm0 0v92m-84 50 84-50 84 50"
+        d="M101 10 14 147l123 17L190 139 101 10Zm0 0 36 154M14 147l123 17 53-25"
         fill="none"
-        stroke="#090a0b"
-        strokeWidth="2.5"
+        stroke="#080b0e"
+        strokeWidth="4"
         strokeLinejoin="round"
       />
       <path
-        d="m100 15 3 6"
+        d="m100 15 3 6m-78 128 9 2"
         fill="none"
         stroke="#fff"
-        strokeOpacity=".4"
-        strokeWidth="2"
+        strokeOpacity=".6"
+        strokeWidth="1.5"
         strokeLinecap="round"
       />
     </svg>
