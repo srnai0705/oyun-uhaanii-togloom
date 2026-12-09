@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type Game = {
   slug: string;
@@ -941,15 +941,29 @@ function Brand({ href = "/" }: { href?: string }) {
   return (
     <Link className="brand" href={href} aria-label="Оюунлаг нүүр хуудас">
       <svg className="brand-cube" viewBox="0 0 48 48" aria-hidden="true">
+        <title>Тоглоомын дүрсүүдийг нэгтгэсэн куб</title>
         <path d="M24 3 44 14.5v19L24 45 4 33.5v-19L24 3Z" fill="#c99d4e" />
         <path d="M24 3 44 14.5 24 26 4 14.5 24 3Z" fill="#f3d996" />
         <path d="M4 14.5 24 26v19L4 33.5v-19Z" fill="#d5aa5d" />
         <path d="M44 14.5 24 26v19l20-11.5v-19Z" fill="#315640" />
         <path d="m24 3 20 11.5L24 26 4 14.5 24 3Z" fill="none" stroke="#fff4d5" strokeWidth="1.4" strokeLinejoin="round" />
         <path d="M4 14.5 24 26v19L4 33.5v-19Zm40 0L24 26v19l20-11.5v-19Z" fill="none" stroke="#fff4d5" strokeWidth="1.4" strokeLinejoin="round" />
-        <text x="15" y="19" textAnchor="middle" fontSize="8" fill="#654b27">♟</text>
-        <text x="34" y="19" textAnchor="middle" fontSize="8" fill="#654b27">⌗</text>
-        <text x="34" y="37" textAnchor="middle" fontSize="9" fill="#fff3d4">●</text>
+        <g fill="#654b27">
+          <text x="15" y="15" textAnchor="middle" fontSize="6">♟</text>
+          <circle cx="21" cy="12" r="1.3" />
+          <path d="m29 11 2.2-1.3 2.2 1.3v2.6l-2.2 1.3-2.2-1.3z" fill="#fff5d8" stroke="#8b6734" strokeWidth=".7" />
+        </g>
+        <g fill="#fff3d4" fontSize="5" textAnchor="middle">
+          <path d="m8 25 3-5 3 5z" fill="none" stroke="#fff3d4" strokeWidth="1" />
+          <text x="16" y="29">家</text>
+          <text x="20" y="37">象</text>
+        </g>
+        <g fill="none" stroke="#fff3d4" strokeWidth=".8">
+          <path d="m29 31 8-4m-8 7 8-4m-8 7 8-4M30 30l7 12m-4-14 3 11m-7-8 7 4" />
+          <circle cx="31" cy="33" r="1.1" fill="#fff3d4" />
+          <circle cx="35" cy="35" r="1.1" fill="#fff3d4" />
+          <circle cx="38" cy="32" r="1.1" fill="#fff3d4" />
+        </g>
       </svg>
       <span>оюунлаг<span className="brand-dot">.</span></span>
     </Link>
@@ -998,6 +1012,20 @@ function GameDetail({ game }: { game: Game }) {
 export function GameCatalog() {
   const [activeCategory, setActiveCategory] = useState("Бүгд");
   const [query, setQuery] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+      }
+    }
+
+    window.addEventListener("keydown", focusSearch);
+    return () => window.removeEventListener("keydown", focusSearch);
+  }, []);
 
   const filteredGames = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("mn");
@@ -1029,13 +1057,14 @@ export function GameCatalog() {
           <label className="search-box">
             <span aria-hidden="true">⌕</span>
             <input
+              ref={searchInputRef}
               type="search"
               placeholder="Тоглоом хайх..."
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               aria-label="Тоглоом хайх"
             />
-            <kbd>⌘ K</kbd>
+            <kbd>⌘/Ctrl K</kbd>
           </label>
         </div>
         <div className="filters" role="group" aria-label="Тоглоомын төрлөөр шүүх">
