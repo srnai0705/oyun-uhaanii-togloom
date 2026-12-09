@@ -1040,6 +1040,188 @@ function ChessEmblemIcon({ className }: { className?: string }) {
   );
 }
 
+type BoardGameArtwork = "gomoku" | "monopoly" | "xiangqi" | "go";
+
+function BoardGameIcon({
+  game,
+  className,
+}: {
+  game: BoardGameArtwork;
+  className?: string;
+}) {
+  const gridPoint = (column: number, row: number) => ({
+    x: 40 + column * 17.5 + row * 2.4,
+    y: 44 + row * 9.5,
+  });
+  const stones =
+    game === "gomoku"
+      ? [
+          [2, 4, "black"], [3, 4, "black"], [4, 4, "black"],
+          [5, 4, "black"], [6, 4, "black"], [3, 5, "white"],
+          [4, 5, "white"], [5, 5, "white"],
+        ]
+      : game === "go"
+        ? [
+            [2, 2, "black"], [3, 2, "white"], [4, 3, "black"],
+            [5, 3, "white"], [6, 4, "black"], [3, 5, "white"],
+            [4, 5, "black"], [5, 6, "white"], [6, 6, "black"],
+          ]
+        : [];
+  const isXiangqi = game === "xiangqi";
+  const isMonopoly = game === "monopoly";
+  const palette = isXiangqi
+    ? { base: "#86502c", top: "#e5b56d", line: "#704624" }
+    : isMonopoly
+      ? { base: "#8a542d", top: "#e5b865", line: "#8d6338" }
+      : { base: "#81502e", top: "#e8c783", line: "#755331" };
+  const gradientId = `board-${game}`;
+
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 240 180"
+      role="img"
+      aria-label={
+        game === "gomoku"
+          ? "Модон хөлөг дээр таван хар чулуу дараалсан Гомоку"
+          : game === "monopoly"
+            ? "Байшин, шоо, алтлаг тоглоомын хөлөгтэй Монополь"
+            : game === "xiangqi"
+              ? "Улаан, хар шаартай Хятадын шатрын модон хөлөг"
+              : "Хар цагаан чулуунуудтай Го тоглоомын хөлөг"
+      }
+    >
+      <defs>
+        <linearGradient id={`${gradientId}-wood`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor={palette.top} />
+          <stop offset=".58" stopColor={isXiangqi ? "#d89b50" : "#c58d48"} />
+          <stop offset="1" stopColor={isXiangqi ? "#b9773d" : "#a96f36"} />
+        </linearGradient>
+        <linearGradient id={`${gradientId}-edge`} x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#d69a51" />
+          <stop offset="1" stopColor={palette.base} />
+        </linearGradient>
+        <radialGradient id={`${gradientId}-black`} cx=".3" cy=".2">
+          <stop stopColor="#55585a" />
+          <stop offset=".42" stopColor="#17191a" />
+          <stop offset="1" stopColor="#030404" />
+        </radialGradient>
+        <radialGradient id={`${gradientId}-white`} cx=".3" cy=".2">
+          <stop stopColor="#fff" />
+          <stop offset=".74" stopColor="#f3f0e9" />
+          <stop offset="1" stopColor="#c9c5bd" />
+        </radialGradient>
+        <filter id={`${gradientId}-shadow`} x="-.3" y="-.3" width="1.6" height="1.8">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
+      </defs>
+      <ellipse cx="122" cy="158" rx="100" ry="10" fill="#332114" opacity=".22" />
+      {isMonopoly ? (
+        <>
+          <path d="m22 47 161-20 38 93-164 23z" fill={`url(#${gradientId}-edge)`} stroke="#654124" strokeWidth="3" strokeLinejoin="round" />
+          <path d="m22 47 161-20 33 11-161 22z" fill="#f3d37e" stroke="#79502e" strokeWidth="2" />
+          <path d="m30 56 148-18 29 73-148 20z" fill={`url(#${gradientId}-wood)`} stroke="#f3d89a" strokeWidth="3" strokeLinejoin="round" />
+          <path d="m42 64 25-3 5 15-26 3zm31-4 25-3 5 15-26 3zm31-4 25-3 5 15-26 3zm31-4 25-3 5 15-26 3z" fill="#f6e8c5" stroke="#9e7040" strokeWidth="1.5" />
+          <path d="m51 93 26-3 5 16-26 3zm32-4 26-3 5 16-26 3zm32-4 26-3 5 16-26 3zm32-4 26-3 5 16-26 3z" fill="#f3e5bf" stroke="#9e7040" strokeWidth="1.5" />
+          <path d="m79 71 24-3 12 36-25 3z" fill="#e9c778" stroke="#966b3e" strokeWidth="2" />
+          <path d="m87 92 14-2 8 4-14 3z" fill="#39884a" stroke="#235b31" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="m87 92 8 5v12l-8-5z" fill="#23723a" stroke="#1b522c" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="m95 97 14-3v12l-14 3z" fill="#45a35a" stroke="#235b31" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="m86 92 8-8 9 5-8 8z" fill="#63b971" stroke="#235b31" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="m94 97 8-8 9 5-8 8z" fill="#39884a" stroke="#235b31" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="m117 75 13-2 8 4-13 3z" fill="#be3429" stroke="#76271f" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="m117 75 8 5v11l-8-4z" fill="#a92622" stroke="#76271f" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="m125 80 13-3v11l-13 3z" fill="#d74234" stroke="#76271f" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="m116 75 8-8 9 5-8 8z" fill="#ef5a48" stroke="#76271f" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="m124 80 8-8 9 5-8 8z" fill="#c7352b" stroke="#76271f" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="m135 57 3-1 1 9-3 1z" fill="#c88a38" stroke="#855927" strokeWidth="1" />
+          <g transform="translate(149 99) rotate(-12)">
+            <path d="M0 5 21 1v21L0 26z" fill="#d3d0c8" stroke="#8e8578" strokeWidth="1" />
+            <circle cx="6" cy="11" r="2" fill="#17191a" /><circle cx="15" cy="7" r="2" fill="#17191a" />
+            <circle cx="10" cy="17" r="2" fill="#17191a" /><circle cx="17" cy="19" r="2" fill="#17191a" />
+          </g>
+          <g transform="translate(177 93) rotate(-12)">
+            <path d="M0 5 19 1v19L0 24z" fill="#fffdf6" stroke="#b7afa2" strokeWidth="1" />
+            <circle cx="6" cy="7" r="1.8" fill="#17191a" /><circle cx="14" cy="9" r="1.8" fill="#17191a" />
+            <circle cx="10" cy="15" r="1.8" fill="#17191a" /><circle cx="15" cy="19" r="1.8" fill="#17191a" />
+          </g>
+          <path d="m55 63 18-2m-13 9 10-1m83-24 18-2m-9 10 12-1" stroke="#fff4d7" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <path d="m24 48 160-20 34 92-160 21z" fill={`url(#${gradientId}-edge)`} stroke="#654124" strokeWidth="3" strokeLinejoin="round" />
+          <path d="m24 48 160-20 34 12-160 20z" fill="#f3d89d" stroke="#79502e" strokeWidth="2" />
+          <path d="m34 55 146-18 27 76-146 18z" fill={`url(#${gradientId}-wood)`} stroke="#efd29a" strokeWidth="3" strokeLinejoin="round" />
+          {Array.from({ length: isXiangqi ? 9 : 9 }, (_, line) => {
+            const start = gridPoint(0, line);
+            const end = gridPoint(8, line);
+            const top = gridPoint(line, 0);
+            const bottom = gridPoint(line, 8);
+            return (
+              <g key={`grid-${line}`} stroke={palette.line} strokeWidth={isXiangqi ? 1.15 : 1}>
+                <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} />
+                <line x1={top.x} y1={top.y} x2={bottom.x} y2={bottom.y} />
+              </g>
+            );
+          })}
+          {isXiangqi && (
+            <>
+              <path d="M110 44 145 63m0-19-35 19m-4 38 35 19m0-19-35 19" fill="none" stroke={palette.line} strokeWidth="1.3" />
+              <path d="M43 83h157v13H43z" fill="#deb36d" opacity=".76" />
+              {[
+                { x: 92, y: 54, fill: "#d8aa62", stroke: "#7d582f", text: "將", color: "#17191a" },
+                { x: 142, y: 105, fill: "#f7e5bb", stroke: "#b74332", text: "帥", color: "#c73427" },
+              ].map((piece) => (
+                <g key={piece.text} transform={`translate(${piece.x} ${piece.y})`}>
+                  <ellipse cx="2" cy="3" rx="13" ry="5" fill="#362316" opacity=".28" filter={`url(#${gradientId}-shadow)`} />
+                  <ellipse cy="1" rx="12" ry="5.5" fill="#a16b37" />
+                  <circle cy="-3" r="11" fill={piece.fill} stroke={piece.stroke} strokeWidth="2" />
+                  <circle cy="-3" r="8" fill="none" stroke={piece.stroke} strokeOpacity=".55" strokeWidth="1" />
+                  <text y="1" textAnchor="middle" fontSize="10" fontWeight="800" fill={piece.color}>{piece.text}</text>
+                </g>
+              ))}
+            </>
+          )}
+          {!isXiangqi &&
+            stones.map(([column, row, color], index) => {
+              const point = gridPoint(Number(column), Number(row));
+              const black = color === "black";
+              return (
+                <g key={`stone-${index}`}>
+                  <ellipse cx={point.x + 1.5} cy={point.y + 3} rx="7" ry="4" fill="#2f2114" opacity=".38" filter={`url(#${gradientId}-shadow)`} />
+                  <circle
+                    cx={point.x}
+                    cy={point.y - 2}
+                    r="6.3"
+                    fill={`url(#${gradientId}-${black ? "black" : "white"})`}
+                    stroke={black ? "#050606" : "#aaa59d"}
+                    strokeWidth=".8"
+                  />
+                  <ellipse cx={point.x - 1.8} cy={point.y - 4.2} rx="2.1" ry="1.1" fill="#fff" opacity={black ? ".38" : ".8"} transform={`rotate(-32 ${point.x - 1.8} ${point.y - 4.2})`} />
+                </g>
+              );
+            })}
+          {!isXiangqi && game === "gomoku" && (
+            <path d="M78 82h69" stroke="#161616" strokeOpacity=".25" strokeWidth="1" strokeDasharray="2 2" />
+          )}
+          {!isXiangqi && game === "go" && (
+            <g fill="#9f773e">
+              {[2, 4, 6].flatMap((column) =>
+                [2, 4, 6].map((row) => {
+                  const point = gridPoint(column, row);
+                  return <circle key={`${column}-${row}`} cx={point.x} cy={point.y} r="1" />;
+                }),
+              )}
+            </g>
+          )}
+          <path d="m40 58 22-3m-12 9 15-2" stroke="#fff2cf" strokeOpacity=".45" strokeWidth="1.5" strokeLinecap="round" />
+        </>
+      )}
+      <path d="M30 151h176" stroke="#fff3d4" strokeOpacity=".35" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function PyraminxIcon({ className }: { className?: string }) {
   const faces = [
     {
@@ -1312,9 +1494,22 @@ function RubiksCubeIcon({
   );
 }
 
+function isBoardGameArtworkSlug(slug: string): slug is BoardGameArtwork | "hyatad-monopol" | "shyantsi" {
+  return slug === "gomoku" || slug === "hyatad-monopol" || slug === "shyantsi" || slug === "go";
+}
+
 function GameIcon({ game, className }: { game: Game; className?: string }) {
   if (game.slug === "shatar") {
     return <ChessEmblemIcon className={className} />;
+  }
+  if (game.slug === "gomoku" || game.slug === "hyatad-monopol" || game.slug === "shyantsi" || game.slug === "go") {
+    const artworkBySlug: Record<string, BoardGameArtwork> = {
+      gomoku: "gomoku",
+      "hyatad-monopol": "monopoly",
+      shyantsi: "xiangqi",
+      go: "go",
+    };
+    return <BoardGameIcon game={artworkBySlug[game.slug]} className={className} />;
   }
   if (game.slug === "pyraminx") {
     return <PyraminxIcon className={className} />;
@@ -1333,7 +1528,9 @@ function GameIcon({ game, className }: { game: Game; className?: string }) {
 function GameDetail({ game }: { game: Game }) {
   const is3dPuzzleIcon =
     game.slug === "rubikiin-shoo" || game.slug === "4x4-shoo" || game.slug === "pyraminx";
-  const isIllustratedIcon = is3dPuzzleIcon || game.slug === "shatar";
+  const isBoardGameArtwork =
+    game.slug === "gomoku" || game.slug === "hyatad-monopol" || game.slug === "shyantsi" || game.slug === "go";
+  const isIllustratedIcon = is3dPuzzleIcon || game.slug === "shatar" || isBoardGameArtwork;
 
   return (
     <main className="game-page">
@@ -1353,7 +1550,15 @@ function GameDetail({ game }: { game: Game }) {
           <div className={`lesson-game-icon ${game.color} ${isIllustratedIcon ? "lesson-game-icon-3d" : ""}`} aria-hidden="true">
             <GameIcon
               game={game}
-              className={is3dPuzzleIcon ? "lesson-puzzle-icon" : game.slug === "shatar" ? "lesson-chess-icon" : undefined}
+              className={
+                is3dPuzzleIcon
+                  ? "lesson-puzzle-icon"
+                  : game.slug === "shatar"
+                    ? "lesson-chess-icon"
+                    : isBoardGameArtwork
+                      ? "lesson-board-icon"
+                      : undefined
+              }
             />
           </div>
           <aside className="quest-card"><span>⚡ ТАРХИНЫ СОРИЛ</span><p>{game.challenge}</p></aside>
@@ -1455,7 +1660,7 @@ export function GameCatalog() {
               <Link className={`game-visual ${game.color}`} href={`/togloom/${game.slug}/`} aria-label={`${game.title} заавар үзэх`}>
                 <GameIcon
                   game={game}
-                  className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""} ${game.slug === "pyraminx" ? "game-icon-pyraminx" : ""} ${game.slug === "shatar" ? "game-icon-chess" : ""}`}
+                  className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""} ${game.slug === "pyraminx" ? "game-icon-pyraminx" : ""} ${game.slug === "shatar" ? "game-icon-chess" : ""} ${isBoardGameArtworkSlug(game.slug) ? "game-icon-board-art" : ""}`}
                 />
                 <span className="visual-label">{game.category}</span>
                 <span className="card-arrow">↗</span>
