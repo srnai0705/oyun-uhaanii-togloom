@@ -970,6 +970,76 @@ function Brand({ href = "/" }: { href?: string }) {
   );
 }
 
+function ChessEmblemIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 240 200"
+      role="img"
+      aria-label="Шатрын морь ба хоёр хүүтэй хар цагаан эмблем"
+    >
+      <defs>
+        <linearGradient id="chess-piece" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#383a3b" />
+          <stop offset=".48" stopColor="#111314" />
+          <stop offset="1" stopColor="#050606" />
+        </linearGradient>
+        <linearGradient id="chess-base" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#55585a" />
+          <stop offset=".35" stopColor="#17191a" />
+          <stop offset="1" stopColor="#080909" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="120" cy="184" rx="105" ry="7" fill="#17191a" opacity=".16" />
+      <path
+        d="M37 145a88 88 0 0 1 166 0"
+        fill="none"
+        stroke="#17191a"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <g fill="url(#chess-piece)" stroke="#080909" strokeLinejoin="round">
+        <circle cx="54" cy="115" r="10" strokeWidth="1.5" />
+        <path d="M47 126q7-4 14 0l2 5q-1 3-9 3t-9-3z" strokeWidth="1.5" />
+        <path d="M50 132h9l2 21q1 7 6 10l-2 4H43l-2-4q5-4 6-10z" strokeWidth="2" />
+        <path d="M42 159q8 4 25 0l5 5-2 5q-14 3-32 0l-2-4z" strokeWidth="2" />
+        <path d="M40 168h31v5H39z" strokeWidth="1.5" />
+
+        <circle cx="186" cy="115" r="10" strokeWidth="1.5" />
+        <path d="M179 126q7-4 14 0l2 5q-1 3-9 3t-9-3z" strokeWidth="1.5" />
+        <path d="M182 132h9l2 21q1 7 6 10l-2 4h-22l-2-4q5-4 6-10z" strokeWidth="2" />
+        <path d="M174 159q8 4 25 0l5 5-2 5q-14 3-32 0l-2-4z" strokeWidth="2" />
+        <path d="M172 168h31v5h-32z" strokeWidth="1.5" />
+      </g>
+      <path
+        d="M91 150c-7-5-9-12-5-20l9-15c3-5 8-10 15-15l11-8c-8-4-12-10-12-17l-1-12 9 5-1-12 11 7 4-9c12 7 18 18 17 31 16 8 24 22 22 41-1 10-6 19-12 26l-8 9 21 3 8 9-5 4H86l-5-5 7-8 18-3z"
+        fill="url(#chess-piece)"
+        stroke="#080909"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m113 69 10 5 7 1m-28 33 12-10 8-7m8 26c-1 12-9 22-18 32l-11 13m41-60c7 12 3 27-4 39l-13 20"
+        fill="none"
+        stroke="#e9e9e5"
+        strokeOpacity=".78"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="112" cy="83" r="2" fill="#f2f2ef" />
+      <path
+        d="M84 172h72l8 5-3 5H79l-3-5zm-4 12h83v4H80z"
+        fill="url(#chess-base)"
+        stroke="#080909"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path d="M91 176h59m-64 11h69" stroke="#d7d8d5" strokeOpacity=".65" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function PyraminxIcon({ className }: { className?: string }) {
   const faces = [
     {
@@ -1243,6 +1313,9 @@ function RubiksCubeIcon({
 }
 
 function GameIcon({ game, className }: { game: Game; className?: string }) {
+  if (game.slug === "shatar") {
+    return <ChessEmblemIcon className={className} />;
+  }
   if (game.slug === "pyraminx") {
     return <PyraminxIcon className={className} />;
   }
@@ -1260,6 +1333,7 @@ function GameIcon({ game, className }: { game: Game; className?: string }) {
 function GameDetail({ game }: { game: Game }) {
   const is3dPuzzleIcon =
     game.slug === "rubikiin-shoo" || game.slug === "4x4-shoo" || game.slug === "pyraminx";
+  const isIllustratedIcon = is3dPuzzleIcon || game.slug === "shatar";
 
   return (
     <main className="game-page">
@@ -1276,8 +1350,11 @@ function GameDetail({ game }: { game: Game }) {
             <p className="modal-description">{game.description}</p>
             <div className="modal-skills">{game.skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
           </div>
-          <div className={`lesson-game-icon ${game.color} ${is3dPuzzleIcon ? "lesson-game-icon-3d" : ""}`} aria-hidden="true">
-            <GameIcon game={game} className={is3dPuzzleIcon ? "lesson-puzzle-icon" : undefined} />
+          <div className={`lesson-game-icon ${game.color} ${isIllustratedIcon ? "lesson-game-icon-3d" : ""}`} aria-hidden="true">
+            <GameIcon
+              game={game}
+              className={is3dPuzzleIcon ? "lesson-puzzle-icon" : game.slug === "shatar" ? "lesson-chess-icon" : undefined}
+            />
           </div>
           <aside className="quest-card"><span>⚡ ТАРХИНЫ СОРИЛ</span><p>{game.challenge}</p></aside>
         </div>
@@ -1378,7 +1455,7 @@ export function GameCatalog() {
               <Link className={`game-visual ${game.color}`} href={`/togloom/${game.slug}/`} aria-label={`${game.title} заавар үзэх`}>
                 <GameIcon
                   game={game}
-                  className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""} ${game.slug === "pyraminx" ? "game-icon-pyraminx" : ""}`}
+                  className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""} ${game.slug === "pyraminx" ? "game-icon-pyraminx" : ""} ${game.slug === "shatar" ? "game-icon-chess" : ""}`}
                 />
                 <span className="visual-label">{game.category}</span>
                 <span className="card-arrow">↗</span>
