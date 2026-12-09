@@ -970,6 +970,134 @@ function Brand({ href = "/" }: { href?: string }) {
   );
 }
 
+function PyraminxIcon({ className }: { className?: string }) {
+  const faces = [
+    {
+      vertices: [
+        { x: 100, y: 12 },
+        { x: 16, y: 154 },
+        { x: 100, y: 104 },
+      ],
+      colors: ["#f3d54e", "#428cc7", "#f0a52e", "#df493b", "#f0a52e", "#428cc7", "#df493b", "#f3d54e", "#428cc7"],
+    },
+    {
+      vertices: [
+        { x: 100, y: 12 },
+        { x: 100, y: 104 },
+        { x: 184, y: 154 },
+      ],
+      colors: ["#5eac5c", "#e3473d", "#5eac5c", "#f0a52e", "#e3473d", "#f3d54e", "#5eac5c", "#f0a52e", "#e3473d"],
+    },
+    {
+      vertices: [
+        { x: 16, y: 154 },
+        { x: 184, y: 154 },
+        { x: 100, y: 104 },
+      ],
+      colors: ["#428cc7", "#f3d54e", "#5eac5c", "#e3473d", "#428cc7", "#f0a52e", "#f3d54e", "#5eac5c", "#e3473d"],
+    },
+  ];
+  const pointAt = (
+    vertices: (typeof faces)[number]["vertices"],
+    row: number,
+    column: number,
+  ) => ({
+    x:
+      vertices[0].x +
+      ((vertices[1].x - vertices[0].x) * row) / 3 +
+      ((vertices[2].x - vertices[0].x) * column) / 3,
+    y:
+      vertices[0].y +
+      ((vertices[1].y - vertices[0].y) * row) / 3 +
+      ((vertices[2].y - vertices[0].y) * column) / 3,
+  });
+  const inset = (points: { x: number; y: number }[]) => {
+    const center = points.reduce(
+      (sum, point) => ({ x: sum.x + point.x / 3, y: sum.y + point.y / 3 }),
+      { x: 0, y: 0 },
+    );
+    return points.map((point) => ({
+      x: center.x + (point.x - center.x) * 0.88,
+      y: center.y + (point.y - center.y) * 0.88,
+    }));
+  };
+  const polygon = (points: { x: number; y: number }[]) =>
+    points.map(({ x, y }) => `${x},${y}`).join(" ");
+
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 200 180"
+      role="img"
+      aria-label="Өнгөлөг 3D Пираминкс гурвалжин шоо"
+    >
+      <ellipse cx="100" cy="162" rx="76" ry="10" fill="#382616" opacity=".22" />
+      {faces.map(({ vertices }, index) => (
+        <polygon
+          key={`body-${index}`}
+          points={polygon(vertices)}
+          fill="#17191c"
+          stroke="#090a0b"
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
+      ))}
+      {faces.map(({ vertices, colors }, faceIndex) => {
+        const triangles: { points: { x: number; y: number }[]; color: string }[] = [];
+
+        for (let row = 0; row < 3; row += 1) {
+          for (let column = 0; row + column < 3; column += 1) {
+            triangles.push({
+              points: inset([
+                pointAt(vertices, row, column),
+                pointAt(vertices, row + 1, column),
+                pointAt(vertices, row, column + 1),
+              ]),
+              color: colors[triangles.length],
+            });
+            if (row + column < 2) {
+              triangles.push({
+                points: inset([
+                  pointAt(vertices, row + 1, column),
+                  pointAt(vertices, row + 1, column + 1),
+                  pointAt(vertices, row, column + 1),
+                ]),
+                color: colors[triangles.length],
+              });
+            }
+          }
+        }
+
+        return triangles.map(({ points, color }, triangleIndex) => (
+          <polygon
+            key={`sticker-${faceIndex}-${triangleIndex}`}
+            points={polygon(points)}
+            fill={color}
+            stroke="#17191c"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        ));
+      })}
+      <path
+        d="M100 12 16 154h168L100 12Zm0 0v92m-84 50 84-50 84 50"
+        fill="none"
+        stroke="#090a0b"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m100 15 3 6"
+        fill="none"
+        stroke="#fff"
+        strokeOpacity=".4"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function RubiksCubeIcon({
   divisions = 3,
   className,
@@ -1102,6 +1230,9 @@ function RubiksCubeIcon({
 }
 
 function GameIcon({ game, className }: { game: Game; className?: string }) {
+  if (game.slug === "pyraminx") {
+    return <PyraminxIcon className={className} />;
+  }
   if (game.slug === "rubikiin-shoo" || game.slug === "4x4-shoo") {
     return (
       <RubiksCubeIcon
@@ -1114,6 +1245,9 @@ function GameIcon({ game, className }: { game: Game; className?: string }) {
 }
 
 function GameDetail({ game }: { game: Game }) {
+  const is3dPuzzleIcon =
+    game.slug === "rubikiin-shoo" || game.slug === "4x4-shoo" || game.slug === "pyraminx";
+
   return (
     <main className="game-page">
       <header className="game-page-header">
@@ -1129,8 +1263,8 @@ function GameDetail({ game }: { game: Game }) {
             <p className="modal-description">{game.description}</p>
             <div className="modal-skills">{game.skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
           </div>
-          <div className={`lesson-game-icon ${game.color} ${game.slug.includes("shoo") ? "lesson-game-icon-cube" : ""}`} aria-hidden="true">
-            <GameIcon game={game} className={game.slug.includes("shoo") ? "lesson-cube-icon" : undefined} />
+          <div className={`lesson-game-icon ${game.color} ${is3dPuzzleIcon ? "lesson-game-icon-3d" : ""}`} aria-hidden="true">
+            <GameIcon game={game} className={is3dPuzzleIcon ? "lesson-puzzle-icon" : undefined} />
           </div>
           <aside className="quest-card"><span>⚡ ТАРХИНЫ СОРИЛ</span><p>{game.challenge}</p></aside>
         </div>
@@ -1229,7 +1363,10 @@ export function GameCatalog() {
           {filteredGames.map((game) => (
             <article className="game-card" key={game.title}>
               <Link className={`game-visual ${game.color}`} href={`/togloom/${game.slug}/`} aria-label={`${game.title} заавар үзэх`}>
-                <GameIcon game={game} className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""}`} />
+                <GameIcon
+                  game={game}
+                  className={`game-icon ${game.slug.includes("shoo") ? "game-icon-cube" : ""} ${game.slug === "pyraminx" ? "game-icon-pyraminx" : ""}`}
+                />
                 <span className="visual-label">{game.category}</span>
                 <span className="card-arrow">↗</span>
               </Link>

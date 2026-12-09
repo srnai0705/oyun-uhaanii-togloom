@@ -355,6 +355,13 @@ body {
   transform: perspective(350px) rotateX(5deg) translateY(-2px);
 }
 
+.game-icon-pyraminx {
+  width: 148px;
+  height: 142px;
+  filter: drop-shadow(0 13px 9px #30221755);
+  transform: perspective(350px) rotateX(3deg) translateY(-2px);
+}
+
 .game-icon-cube text { text-shadow: none; }
 
 .game-visual:hover .game-icon {
@@ -363,6 +370,11 @@ body {
 }
 
 .game-visual:hover .game-icon-cube {
+  filter: drop-shadow(0 17px 12px #30221755);
+  transform: perspective(350px) rotateX(0) rotateY(-7deg) translateY(-8px) scale(1.06);
+}
+
+.game-visual:hover .game-icon-pyraminx {
   filter: drop-shadow(0 17px 12px #30221755);
   transform: perspective(350px) rotateX(0) rotateY(-7deg) translateY(-8px) scale(1.06);
 }
@@ -598,14 +610,14 @@ body {
   transform: rotate(5deg);
 }
 
-.lesson-game-icon-cube {
+.lesson-game-icon-3d {
   border: 0;
   background: transparent;
   box-shadow: none;
   transform: none;
 }
 
-.lesson-cube-icon {
+.lesson-puzzle-icon {
   width: 138px;
   height: 124px;
   filter: drop-shadow(0 12px 9px #30221755);
@@ -666,9 +678,10 @@ body {
   .lesson-hero .lesson-level { font-size: 8px; }
   .lesson-hero h1 { font-size: 30px; }
   .lesson-game-icon { width: 74px; height: 74px; border-radius: 25px; font-size: 43px; }
-  .lesson-game-icon-cube { width: 80px; height: 72px; }
-  .lesson-cube-icon { width: 80px; height: 72px; }
+  .lesson-game-icon-3d { width: 80px; height: 72px; }
+  .lesson-puzzle-icon { width: 80px; height: 72px; }
   .game-icon-cube { width: 132px; height: 124px; }
+  .game-icon-pyraminx { width: 124px; height: 120px; }
   .lesson-hero > .quest-card { padding: 12px; }
   .lesson-content { padding: 5px 20px 28px; }
   .game-page .instruction-section { padding: 22px 0; }
