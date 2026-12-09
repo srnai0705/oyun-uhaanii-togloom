@@ -25,10 +25,19 @@ npm run dev
 
 Хөгжүүлэлтийн сервер `http://localhost:3000` хаяг дээр нээгдэнэ.
 
+## GitHub Pages дээр нийтлэх
+
+`main` салбар руу push хийхэд GitHub Actions статик хувилбарыг build хийн
+GitHub Pages-д автоматаар байршуулна. Repository-ийн Pages тохиргоонд
+**Settings → Pages → Build and deployment → Source → GitHub Actions**-ийг
+сонгоно.
+
+Нийтлэгдсэн сайт: https://srnai0705.github.io/oyun-uhaanii-togloom/
+
 ## Технологи
 
 - Frontend: Next.js 14, React 18, TypeScript
-- Одоогийн хувилбар нь хичээлийн агуулгыг frontend-д хадгалсан MVP.
+- Одоогийн хувилбар нь GitHub Pages-д зориулсан статик экспорттой, хичээлийн агуулгыг frontend-д хадгалсан MVP.
 - Хэрэглэгчийн бүртгэл, ахиц хадгалах, агуулга удирдах шаардлага нэмэгдвэл
   Next.js Route Handlers эсвэл тусдаа Node.js/Fastify API, PostgreSQL,
   Prisma ашиглан backend-ийг өргөтгөж болно.
